@@ -33,7 +33,15 @@ small{color:var(--muted);font-size:13px}
 
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:8px;min-height:60px}
-.who{flex:1;min-width:0;text-align:left;background:none;border:0;padding:6px 0;cursor:pointer}
+.who{flex:1;min-width:0;text-align:left;background:none;border:0;padding:6px 0;cursor:pointer;display:flex;align-items:center;gap:10px}
+.wt{min-width:0;flex:1}
+.av{width:40px;height:40px;border-radius:50%;flex:none;background:var(--surface2) center/cover no-repeat;border:1px solid var(--line)}
+.portrait{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pic{width:96px;height:96px;border-radius:12px;background:var(--surface2) center/cover no-repeat;border:1px solid var(--line);flex:none;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+label.btn{display:inline-flex;align-items:center;justify-content:center;position:relative}
+.nl{margin:8px 0 0;padding-left:20px}.nl li{margin:4px 0}
+.rolls{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
 .who b{display:block;font-family:var(--display);font-size:18px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iconbtn{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);display:grid;place-items:center;cursor:pointer}
@@ -155,7 +163,7 @@ nav .wrap{display:flex}
 <div id="warn" hidden><div class="wrap"><p><b>Enregistrement automatique impossible.</b> Ce navigateur bloque le stockage : copie ton code de sauvegarde (menu) avant de fermer la page.</p></div></div>
 <header>
   <div class="wrap">
-    <button class="who" data-act="menu" aria-label="Ouvrir mes personnages"><b id="hName">Nouveau personnage</b><small id="hSub">Niveau 1</small></button>
+    <button class="who" data-act="menu" aria-label="Ouvrir mes personnages"><span class="av" id="hAv" hidden></span><span class="wt"><b id="hName">Nouveau personnage</b><small id="hSub">Niveau 1</small></span></button>
     <button class="iconbtn" data-act="menu" aria-label="Menu : personnages et sauvegarde"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -196,7 +204,7 @@ const FULL=[[2],[3],[4,2],[4,3],[4,3,2],[4,3,3],[4,3,3,1],[4,3,3,2],[4,3,3,3,1],
 const THIRD=[[],[],[2],[3],[3],[3],[4,2],[4,2],[4,2],[4,3],[4,3],[4,3],[4,3,2],[4,3,2],[4,3,2],[4,3,3],[4,3,3],[4,3,3],[4,3,3,1],[4,3,3,1]];
 const PACT=[[1,1],[2,1],[2,2],[2,2],[2,3],[2,3],[2,4],[2,4],[2,5],[2,5],[3,5],[3,5],[3,5],[3,5],[3,5],[3,5],[4,5],[4,5],[4,5],[4,5]];
 const ALIGN=['Loyal bon','Neutre bon','Chaotique bon','Loyal neutre','Neutre','Chaotique neutre','Loyal mauvais','Neutre mauvais','Chaotique mauvais'];
-const MOTM='Monstres du multivers',PHB='Manuel des joueurs';
+const MOTM='Monstres du multivers',PHB='Manuel des joueurs',VRGR='Guide de Van Richten';
 const mkRace=(n,g,t,v,d,b,tr,bn)=>({n,g,t,v,d,b,tr,bn});
 const RACES=[
 mkRace('Aarakocra',MOTM,'','9 m, vol 15 m','',null,['Vol : impossible en armure intermédiaire ou lourde','Serres : attaque à mains nues 1d4 tranchant','Appel du vent (niv. 3) : Bourrasque, 1 fois par repos long']),
@@ -226,6 +234,7 @@ mkRace('Minotaure',MOTM,'','9 m','',null,['Cornes : 1d6 perforant','Ruée encorn
 mkRace('Orc',MOTM,'','9 m','36 m',null,['Poussée d’adrénaline : Foncer en action bonus avec des PV temporaires égaux à ton bonus de maîtrise','Constitution robuste','Endurance implacable : à 0 PV tu passes à 1 PV, 1 fois par repos long']),
 mkRace('Satyre',MOTM,'','10,5 m','',null,['Type féerique','Bélier : coup de tête 1d4 + For contondant','Résistance à la magie : avantage aux jets de sauvegarde contre les sorts et effets magiques','Bonds joyeux : ajoute 1d8 à la distance de tes sauts','Fêtard : maîtrise de Représentation, de Persuasion et d’un instrument']),
 mkRace('Elfe des mers',MOTM,'','9 m, nage 9 m','18 m',null,['Enfant de la mer : respire l’air et l’eau','Ami de la mer : communique avec les bêtes aquatiques','Ascendance féerique','Transe : 4 heures au lieu du sommeil','Sens aiguisés : maîtrise de Perception']),
+mkRace('Dhampir',VRGR,'Moyenne ou Petite','10,5 m, escalade 10,5 m','18 m',null,['Nature sans mort : tu n’as pas besoin de respirer','Escalade d’araignée : vitesse d’escalade égale à ta vitesse ; dès le niveau 3, tu te déplaces sur les parois et les plafonds sans les mains','Morsure vampirique : arme naturelle 1d4 perforant, qui utilise la Constitution au lieu de la Force pour toucher et blesser ; après un coup, tu peux récupérer des PV ou gagner un avantage, bonus de maîtrise fois par repos long','Vision dans le noir et langue : Commun et une autre langue au choix'],'+2 et +1, ou +1 +1 +1, à répartir dans les cases Bonus.'),
 mkRace('Shadar-kai',MOTM,'','9 m','18 m',null,['Résistance nécrotique','Bénédiction de la Reine Corbeau : téléportation de 9 m en action bonus (bonus de maîtrise fois par repos long), avec résistance à tous les dégâts dès le niv. 3','Ascendance féerique','Transe : 4 heures au lieu du sommeil','Sens aiguisés : maîtrise de Perception']),
 mkRace('Métamorphe (shifter)',MOTM,'','9 m','18 m',null,['Instincts bestiaux : maîtrise de deux compétences','Métamorphose partielle : action bonus pour 1 minute, avec PV temporaires et l’avantage d’une lignée à choisir']),
 mkRace('Tabaxi',MOTM,'','9 m, escalade 6 m','18 m',null,['Griffes de chat : 1d4 tranchant','Agilité féline : double ta vitesse pendant un tour, puis il faut un tour sans bouger pour recommencer','Talent félin : maîtrise de Perception et de Discrétion']),
@@ -781,6 +790,37 @@ const FEAT_RAW=[
 "Télépathe|Telepathic||Tasha|+1 Int, Sag ou Cha. Parle par télépathie à 18 m et lance Détection des pensées."
 ];
 const FEATS=FEAT_RAW.map(l=>{const f=l.split('|');return {name:f[0],vo:f[1],prereq:f[2],src:f[3],desc:f[4]};});
+const hasFeat=(S,n)=>(S.feats||[]).some(f=>normR(f.name)===normR(n));
+const RES_CAT=[
+{key:'rage',n:'Rage',grp:'Barbare',minL:1,f:L=>({max:L>=20?99:L>=17?6:L>=12?5:L>=6?4:L>=3?3:2,rest:'long'})},
+{key:'inspi',n:'Inspiration bardique',grp:'Barde',minL:1,f:(L,m)=>({max:Math.max(1,m.cha),rest:L>=5?'court':'long'})},
+{key:'conduit',n:'Conduit divin',grp:'Clerc',minL:2,f:L=>({max:L>=18?3:L>=6?2:1,rest:'court'})},
+{key:'sauvage',n:'Forme sauvage',grp:'Druide',minL:2,f:L=>({max:L>=20?99:2,rest:'court'})},
+{key:'sorcellerie',n:'Points de sorcellerie',grp:'Ensorceleur',minL:2,f:L=>({max:L,rest:'long'})},
+{key:'souffle',n:'Second souffle',grp:'Guerrier',minL:1,f:()=>({max:1,rest:'court'})},
+{key:'sursaut',n:'Sursaut d’action',grp:'Guerrier',minL:2,f:L=>({max:L>=17?2:1,rest:'court'})},
+{key:'indomptable',n:'Indomptable',grp:'Guerrier',minL:9,f:L=>({max:L>=17?3:L>=13?2:1,rest:'long'})},
+{key:'superiorite',n:'Dés de supériorité (maître de guerre)',grp:'Guerrier',minL:3,f:L=>({max:L>=15?6:L>=7?5:4,rest:'court'})},
+{key:'ki',n:'Points de ki',grp:'Moine',minL:2,f:L=>({max:L,rest:'court'})},
+{key:'imposition',n:'Imposition des mains (réserve de PV)',grp:'Paladin',minL:1,f:L=>({max:5*L,rest:'long'})},
+{key:'conduitP',n:'Conduit divin',grp:'Paladin',minL:3,f:()=>({max:1,rest:'court'})},
+{key:'recup',n:'Récupération arcanique',grp:'Magicien',minL:1,f:()=>({max:1,rest:'long'})},
+{key:'flash',n:'Éclair de génie',grp:'Artificier',minL:7,f:(L,m)=>({max:Math.max(1,m.int),rest:'long'})},
+{key:'arcanum',n:'Arcanum mystique',grp:'Occultiste',minL:11,f:L=>({max:L>=17?4:L>=15?3:L>=13?2:1,rest:'long'})},
+{key:'souffleD',n:'Souffle draconique',grp:'Race',minL:1,f:()=>({max:1,rest:'court'})},
+{key:'implacable',n:'Endurance implacable',grp:'Race',minL:1,f:()=>({max:1,rest:'long'})},
+{key:'mainsG',n:'Mains guérisseuses',grp:'Race',minL:1,f:()=>({max:1,rest:'long'})},
+{key:'revelation',n:'Révélation céleste',grp:'Race',minL:3,f:()=>({max:1,rest:'long'})},
+{key:'pbLong',n:'Capacité raciale (bonus de maîtrise par repos long)',grp:'Race',minL:1,f:(L,m,pb)=>({max:pb,rest:'long'})},
+{key:'morsure',n:'Morsure vampirique (dhampir)',grp:'Race',minL:1,f:(L,m,pb)=>({max:pb,rest:'long'})},
+{key:'chanceux',n:'Points de chance (don Chanceux)',grp:'Dons',minL:1,f:()=>({max:3,rest:'long'})}
+];
+function resAuto(key,L,m,pb){
+  const e=RES_CAT.find(x=>x.key===key);
+  if(!e)return null;
+  const r=e.f(L,m,pb);
+  return {max:L<e.minL?0:r.max,rest:r.rest};
+}
 function slots(type,L){
   const out=[0,0,0,0,0,0,0,0,0];
   const put=a=>a.forEach((n,i)=>{out[i]=n;});
@@ -799,11 +839,11 @@ function newChar(){
     saveProf:{for:false,dex:false,con:false,int:false,sag:false,cha:false},
     skills:{},skillSrc:{},feats:[],inspiration:false,initMisc:0,vitesse:'9 m',
     ac:{mode:'sans',base:12,shield:false,misc:0},
-    hp:{auto:true,base:0,bonus:0,cur:null,temp:0},hd:{used:0},death:{s:0,f:0},
+    hp:{auto:true,mode:'moyenne',rolls:{},base:0,bonus:0,cur:null,temp:0},hd:{used:0},death:{s:0,f:0},
     attacks:[],resources:[],
     spells:{type:'auto',abil:'auto',slotUsed:{},list:[]},
-    coins:{pc:0,pa:0,pe:0,po:0,pp:0},items:'',
-    notes:{traits:'',ideaux:'',liens:'',defauts:'',aptitudes:'',maitrises:'',libre:''}};
+    coins:{pc:0,pa:0,pe:0,po:0,pp:0},items:'',equipped:'',gear:[],photo:'',
+    notes:{traits:'',ideaux:'',liens:'',defauts:'',aptitudes:'',maitrises:'',libre:'',scenario:''}};
 }
 function fill(d,o){
   if(d===null||typeof d!=='object'||Array.isArray(d))return o===undefined?d:o;
@@ -835,9 +875,24 @@ function compute(S){
     }
   }
   C.pp=String(10+m.sag+pb*(+S.skills.perception||0));
-  C.init=sg(m.dex+(+S.initMisc||0));
-  const ac=S.ac,base=+ac.base||0;let v;
-  switch(ac.mode){
+  let ini=m.dex+(+S.initMisc||0);const iparts=['Dex '+sg(m.dex)];
+  if(+S.initMisc)iparts.push('divers '+sg(+S.initMisc));
+  if(hasFeat(S,'Alerte')){ini+=5;iparts.push('Alerte +5');}
+  if(normR(S.race)===normR('Harengon')){ini+=pb;iparts.push('Harengon +'+pb);}
+  C.init=sg(ini);C['init.detail']=iparts.join(' · ');
+  const ac=S.ac;let base=+ac.base||0,amode=ac.mode,gAC=0,gHP=0;const gnames=[];
+  (S.gear||[]).forEach(g=>{
+    if(g.on===false)return;
+    const val=+g.ac||0;
+    if(g.kind==='legere'||g.kind==='inter'||g.kind==='lourde'){
+      if(!gnames.arm){gnames.arm=g.name||'Armure';amode=g.kind;base=val;gAC+=(+g.plus||0);}
+    }else gAC+=(g.kind==='bouclier'?val:val)+(+g.plus||0);
+    gHP+=(+g.hp||0);
+    if(g.name)gnames.push(g.name);
+  });
+  C['ac.detail']=(S.gear||[]).some(g=>g.on!==false&&(g.name||+g.ac||+g.hp))?'Équipement pris en compte : '+((gnames.arm?[gnames.arm]:[]).concat(gnames.filter(n=>n!==gnames.arm)).join(', ')||'objets sans nom')+(gHP?' · PV max '+sg(gHP):'')+'.':'';
+  let v;
+  switch(amode){
     case 'sans':v=10+m.dex;break;
     case 'barbare':v=10+m.dex+m.con;break;
     case 'moine':v=10+m.dex+m.sag;break;
@@ -845,13 +900,23 @@ function compute(S){
     case 'inter':v=base+Math.min(m.dex,2);break;
     default:v=base;
   }
-  v+=(ac.shield?2:0)+(+ac.misc||0);
+  v+=(ac.shield?2:0)+(+ac.misc||0)+gAC;
   C.ac=String(v);
   const cl=CLASSES[S.classe];
   const hd=cl?cl.hd:8;
-  const auto=hd+(L-1)*(hd/2+1);
-  const hpBase=S.hp.auto?auto:(+S.hp.base||0);
-  const hpmax=Math.max(1,hpBase+m.con*L+(+S.hp.bonus||0));
+  const avg=hd/2+1;
+  const auto=hd+(L-1)*avg;
+  const mode=(S.hp.auto===false)?'manuel':(S.hp.mode||'moyenne');
+  let hpBase;
+  if(mode==='manuel')hpBase=+S.hp.base||0;
+  else if(mode==='jets'){hpBase=hd;const rl=S.hp.rolls||{};for(let l=2;l<=L;l++){const v=rl[l];hpBase+=(v===undefined||v===null||v==='')?avg:(+v||0);}}
+  else hpBase=auto;
+  let perLvl=0;const hparts=[];
+  if(hasFeat(S,'Robuste')){perLvl+=2;hparts.push('Robuste +2 par niveau');}
+  if(normR(S.race)===normR('Nain des collines')){perLvl+=1;hparts.push('Nain des collines +1 par niveau');}
+  const hpmax=Math.max(1,hpBase+m.con*L+perLvl*L+(+S.hp.bonus||0)+gHP);
+  C['hp.auto.detail']=hparts.length?'Inclus automatiquement : '+hparts.join(', ')+'.':'';
+  C.hpmode=mode;
   C.hpmax=String(hpmax);
   C.hdtype='d'+hd;
   C.hdleft=Math.max(0,L-(+S.hd.used||0))+' / '+L;
@@ -873,8 +938,48 @@ function compute(S){
     const d=(a.addMod&&a.ab?m[a.ab]:0)+(+a.dmgMisc||0);
     C['atk.'+i+'.dmg']=(a.dice||'—')+(d?sg(d):'');
   });
+  S.resources.forEach(r=>{if(r.auto){const a=resAuto(r.auto,L,m,pb);if(a){r.max=a.max;r.rest=a.rest;}}});
   S.resources.forEach((r,i)=>{C['res.'+i]=Math.max(0,(+r.max||0)-(+r.used||0))+' / '+(+r.max||0);});
-  return {C,m,pb,L,hd,hpmax,type,abil,slotsMax:sm,pmax};
+  return {C,m,pb,L,hd,hpmax,type,abil,slotsMax:sm,pmax,hpmode:mode};
+}
+function nextLevelInfo(S){
+  const R=compute(S),L=R.L;
+  if(L>=20)return {max:true,L,items:[]};
+  const L2=L+1,hd=R.hd,items=[];
+  const avg=hd/2+1;
+  const gain=Math.max(1,avg+R.m.con+(hasFeat(S,'Robuste')?2:0)+(normR(S.race)===normR('Nain des collines')?1:0));
+  items.push('+1 dé de vie (d'+hd+')');
+  items.push('PV max : +'+gain+' avec la moyenne, ou ton propre jet de d'+hd+' '+sg(R.m.con)+' (Constitution)');
+  if(profB(L2)>R.pb)items.push('Bonus de maîtrise : '+sg(R.pb)+' → '+sg(profB(L2)));
+  const asi=[4,8,12,16,19];
+  if(S.classe==='Guerrier')asi.push(6,14);
+  if(S.classe==='Roublard')asi.push(10);
+  if(asi.indexOf(L2)>=0)items.push('Amélioration de caractéristiques : +2 points à répartir (maximum 20) ou 1 don');
+  const SUBLV={'Clerc':1,'Ensorceleur':1,'Occultiste':1,'Druide':2,'Magicien':2,'Artificier':3,'Barbare':3,'Barde':3,'Guerrier':3,'Moine':3,'Paladin':3,'Rôdeur':3,'Roublard':3};
+  if(SUBLV[S.classe]===L2&&!S.sousClasse)items.push('Choix de ta sous-classe');
+  if(['Barbare','Guerrier','Moine','Paladin','Rôdeur'].indexOf(S.classe)>=0){
+    if(L2===5)items.push('Attaque supplémentaire : 2 attaques par action');
+    if(S.classe==='Guerrier'&&L2===11)items.push('Attaque supplémentaire : 3 attaques par action');
+    if(S.classe==='Guerrier'&&L2===20)items.push('Attaque supplémentaire : 4 attaques par action');
+  }
+  const o=slots(R.type,L),n=slots(R.type,L2);
+  if(R.type==='pacte'){
+    const a=PACT[L-1],b=PACT[L2-1];
+    if(a[0]!==b[0]||a[1]!==b[1])items.push('Magie de pacte : '+b[0]+' emplacement'+(b[0]>1?'s':'')+' de niveau '+b[1]+' (avant : '+a[0]+' de niveau '+a[1]+')');
+  }else n.forEach((c,j)=>{
+    const d=c-o[j];
+    if(d>0)items.push('+'+d+' emplacement'+(d>1?'s':'')+' de sort de niveau '+(j+1)+(o[j]===0?' (nouveau niveau de sorts)':''));
+  });
+  if(R.type!=='aucun')items.push('Sorts connus, préparés et tours de magie : vérifie la table de ta classe dans ton livre');
+  S.resources.forEach(r=>{
+    if(!r.auto)return;
+    const a=resAuto(r.auto,L,R.m,R.pb),b=resAuto(r.auto,L2,R.m,profB(L2));
+    if(a&&b&&a.max!==b.max)items.push((r.name||'Ressource')+' : '+a.max+' → '+b.max);
+  });
+  RES_CAT.forEach(e=>{
+    if(e.grp===S.classe&&e.minL===L2&&!S.resources.some(r=>r.auto===e.key))items.push('Nouvelle capacité : '+e.n);
+  });
+  return {max:false,L,L2,items};
 }
 function restShort(S,R){
   S.resources.forEach(r=>{if(r.rest==='court')r.used=0;});
@@ -929,6 +1034,8 @@ function refresh(){
   if(S.hp.cur==null)S.hp.cur=R.hpmax;
   document.querySelectorAll('[data-c]').forEach(el=>{const v=R.C[el.dataset.c];if(v!==undefined)el.textContent=v;});
   document.querySelectorAll('[data-w]').forEach(el=>{el.style.width=R.C[el.dataset.w];});
+  const av=$('#hAv');if(av){if(S.photo){av.style.backgroundImage='url('+S.photo+')';av.hidden=false;}else{av.hidden=true;av.style.backgroundImage='';}}
+  const nl=$('#nextLvlBody');if(nl)nl.innerHTML=nextLvlHTML();
   $('#hName').textContent=S.name||'Nouveau personnage';
   $('#hSub').textContent=[S.race,S.classe?S.classe+' '+R.L:'Niveau '+R.L].filter(Boolean).join(' · ');
   return R;
@@ -945,7 +1052,7 @@ const chk=(label,p)=>`<label class="chk"><input id="f-${p}" type="checkbox" data
 const del=(list,i,label)=>`<button class="x" data-act="del" data-list="${list}" data-i="${i}" aria-label="${label}">×</button>`;
 
 function raceGroups(){
-  return [{label:'Manuel des joueurs',items:RACES.filter(r=>r.g===PHB).map(r=>r.n)},{label:'Monstres du multivers',items:RACES.filter(r=>r.g===MOTM).map(r=>r.n)}];
+  return [{label:'Manuel des joueurs',items:RACES.filter(r=>r.g===PHB).map(r=>r.n)},{label:'Monstres du multivers',items:RACES.filter(r=>r.g===MOTM).map(r=>r.n)},{label:'Guide de Van Richten',items:RACES.filter(r=>r.g===VRGR).map(r=>r.n)}];
 }
 function pick(label,p,groups,flag){
   const cur=get(p)||'';
@@ -1006,6 +1113,11 @@ function skTags(id){
   if(k&&k.list!=='all'&&k.list.includes(id))out.push('<span class="tag">classe</span>');
   return out.join('');
 }
+function nextLvlHTML(){
+  const n=nextLevelInfo(S);
+  if(n.max)return '<p class="hint" style="margin:10px 0 0">Tu es au niveau 20 : il n’y a plus de niveau à gagner.</p>';
+  return `<p style="margin:10px 0 0"><b>Au prochain gain de niveau (niveau ${n.L2}), tu auras :</b></p><ul class="nl">${n.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="hint" style="margin:8px 0 10px">Les sorts, les aptitudes de sous-classe et les choix précis sont dans ton livre. Les points de compétence n’existent pas en 5e : les compétences viennent de ta classe, de ta race et de ton historique, ou d’un don.</p><button class="btn pri" data-act="levelup">Passer au niveau ${n.L2}</button>`;
+}
 function vFiche(){
   const classes=[['','—']].concat(Object.keys(CLASSES).map(c=>[c,c]));
   const al=[['','—']].concat(ALIGN.map(a=>[a,a]));
@@ -1013,6 +1125,7 @@ function vFiche(){
   const sk=SKILLS.map(s=>`<button class="row-tog" data-tog="skills.${s[0]}"><span class="dot" data-state="${+S.skills[s[0]]||0}"></span><span class="grow">${s[1]} <small>${s[2].toUpperCase()}</small>${skTags(s[0])}</span><b data-c="skill.${s[0]}"></b></button>`).join('');
   return `<h2 class="sec">Identité</h2>
   <div class="g2">${fld('Nom du personnage','name',{ph:'Nom'})}${fld('Joueur','joueur')}${pick('Race','race',raceGroups(),'raceLibre')}${sel('Classe','classe',classes)}${pick('Sous-classe','sousClasse',[{items:SUBCLASSES[S.classe]||[]}],'sousLibre')}${pick('Historique','historique',[{items:BACKGROUNDS}],'histLibre')}${sel('Alignement','alignement',al)}${fld('Niveau','niveau',{type:'number',attrs:'min="1" max="20"'})}${fld('Points d’expérience','xp',{type:'number'})}</div>
+  <div class="card portrait" style="margin-top:10px"><div class="pic" ${S.photo?`style="background-image:url(${S.photo})"`:''}>${S.photo?'':'Pas de portrait'}</div><div style="flex:1;min-width:160px"><p class="hint" style="margin:0 0 8px">Portrait du personnage (une photo de ta galerie ou de l’appareil photo, recadrée au carré).</p><div class="row"><label class="btn">${S.photo?'Changer':'Choisir une photo'}<input id="photoIn" class="vh" type="file" accept="image/*"></label>${S.photo?'<button class="btn" data-act="photo-del">Retirer</button>':''}</div></div></div>
   <div id="raceInfo">${raceInfo()}${classInfo()}${bgInfo()}</div>
   <h2 class="sec">Caractéristiques</h2>
   <div class="abs">${abs}</div>
@@ -1021,11 +1134,18 @@ function vFiche(){
     <div class="card stat"><button class="row-tog" data-tog="inspiration" data-bool="1" style="flex-direction:column;justify-content:center;gap:4px;padding:0"><span style="font-size:12px;color:var(--muted)">Inspiration</span><span class="dot" data-state="${S.inspiration?1:0}"></span></button></div>
     <div class="card stat"><span>Perception passive</span><b data-c="pp"></b></div>
   </div>
+  <details class="card" id="nextLvl" style="margin-top:10px" ${od('nextLvl')}><summary>Au prochain niveau : voir ce que tu gagnes</summary><div id="nextLvlBody">${nextLvlHTML()}</div></details>
   <h2 class="sec">Compétences</h2>
   <p class="hint">Touche une ligne : une fois pour la maîtrise, deux fois pour l’expertise, trois fois pour l’enlever.</p>
   <div class="card skills">${sk}</div>`;
 }
 
+function resOptions(){
+  const mine=RES_CAT.filter(e=>e.grp===S.classe),race=RES_CAT.filter(e=>e.grp==='Race'||e.grp==='Dons'),rest=RES_CAT.filter(e=>!mine.includes(e)&&!race.includes(e));
+  const o=e=>`<option value="${e.key}">${esc(e.n)}</option>`;
+  const g=(l,a)=>a.length?`<optgroup label="${esc(l)}">${a.map(o).join('')}</optgroup>`:'';
+  return '<option value="">— Choisir une capacité —</option>'+g(S.classe?'Ma classe ('+S.classe+')':'',mine)+g('Race et dons',race)+g('Autres classes',rest);
+}
 function vCombat(){
   const R=compute(S);
   const modes=[['sans','Sans armure (10 + Dex)'],['barbare','Défense sans armure du barbare (10 + Dex + Con)'],['moine','Défense sans armure du moine (10 + Dex + Sag)'],['legere','Armure légère (valeur + Dex)'],['inter','Armure intermédiaire (valeur + Dex, max +2)'],['lourde','Armure lourde (valeur seule)'],['manuel','Valeur manuelle']];
@@ -1033,25 +1153,28 @@ function vCombat(){
   const death=k=>[1,2,3].map(n=>`<button class="pip ${k==='s'?'ok':'fail'}" data-act="death" data-k="${k}" data-n="${n}" data-avail="${S.death[k]>=n?1:0}" aria-label="${k==='s'?'Réussite':'Échec'} ${n}"></button>`).join('');
   const atks=S.attacks.map((a,i)=>`<div class="item">
     <div class="srow">${fld('Nom','attacks.'+i+'.name',{ph:'Épée longue',cls:'grow'})}${del('attacks',i,'Supprimer l’attaque')}</div>
-    <div class="g3">${sel('Carac.','attacks.'+i+'.ab',abOpts)}${fld('Dégâts','attacks.'+i+'.dice',{ph:'1d8'})}${fld('Type','attacks.'+i+'.type',{ph:'tranchant'})}</div>
+    <div class="g3">${sel('Carac.','attacks.'+i+'.ab',abOpts)}${fld('Dégâts','attacks.'+i+'.dice',{ph:'1d8'})}${fld('Type','attacks.'+i+'.type',{ph:'tranchant'})}${fld('Portée','attacks.'+i+'.range',{ph:'Contact, ou 24/96 m'})}</div>
     <div class="g3">${chk('Maîtrise','attacks.'+i+'.prof')}${chk('Mod. aux dégâts','attacks.'+i+'.addMod')}${fld('Bonus attaque','attacks.'+i+'.misc',{type:'number'})}${fld('Bonus dégâts','attacks.'+i+'.dmgMisc',{type:'number'})}</div>
-    <div class="res">Touche <b data-c="atk.${i}.hit"></b> · Dégâts <b data-c="atk.${i}.dmg"></b> ${esc(a.type||'')}</div></div>`).join('');
+    <div class="res">Touche <b data-c="atk.${i}.hit"></b> · Dégâts <b data-c="atk.${i}.dmg"></b> ${esc(a.type||'')}${a.range?' · Portée '+esc(a.range):''}</div></div>`).join('');
   const ress=S.resources.map((r,i)=>`<div class="item">
     <div class="srow">${fld('Nom','resources.'+i+'.name',{ph:'Rage, Ki, Inspiration bardique…',cls:'grow'})}${del('resources',i,'Supprimer la ressource')}</div>
-    <div class="g3">${fld('Maximum','resources.'+i+'.max',{type:'number',attrs:'min="0"'})}${sel('Se récupère','resources.'+i+'.rest',[['long','Repos long'],['court','Repos court ou long'],['none','Jamais (manuel)']])}</div>
+    ${r.auto?`<div class="g3"><div class="f"><span>Maximum</span><b>${esc(r.max)} <small>calculé</small></b></div><div class="f"><span>Se récupère</span><b>${r.rest==='court'?'Repos court ou long':r.rest==='none'?'Jamais':'Repos long'}</b></div><button class="btn" data-act="res-manual" data-i="${i}">Modifier à la main</button></div>`:`<div class="g3">${fld('Maximum','resources.'+i+'.max',{type:'number',attrs:'min="0"'})}${sel('Se récupère','resources.'+i+'.rest',[['long','Repos long'],['court','Repos court ou long'],['none','Jamais (manuel)']])}</div>`}
     <div class="row"><button class="btn" data-act="res-minus" data-i="${i}">− 1 (utiliser)</button><button class="btn" data-act="res-plus" data-i="${i}">+ 1</button><span class="res">Restant : <b data-c="res.${i}"></b></span></div></div>`).join('');
   return `<div class="stats3">
     <div class="card stat"><span>Classe d’armure</span><b data-c="ac"></b></div>
     <div class="card stat"><span>Initiative</span><b data-c="init"></b></div>
     <div class="card stat"><span>Vitesse</span><input id="f-vitesse" data-p="vitesse" value="${esc(S.vitesse)}" aria-label="Vitesse"></div>
   </div>
-  <details class="card"><summary>Calcul de la classe d’armure</summary><div class="g2">${sel('Armure','ac.mode',modes)}${fld('Valeur de l’armure','ac.base',{type:'number'})}${chk('Bouclier (+2)','ac.shield')}${fld('Autres bonus','ac.misc',{type:'number'})}${fld('Bonus d’initiative','initMisc',{type:'number'})}</div></details>
+  <details class="card"><summary>Calcul de la classe d’armure</summary><p class="hint" style="margin:10px 0 0" data-c="ac.detail"></p><div class="g2">${sel('Armure','ac.mode',modes)}${fld('Valeur de l’armure','ac.base',{type:'number'})}${chk('Bouclier (+2)','ac.shield')}${fld('Autres bonus','ac.misc',{type:'number'})}</div></details>
+  <details class="card" style="margin-top:10px"><summary>Calcul de l’initiative</summary><p style="margin:10px 0"><b data-c="init"></b> = <span data-c="init.detail"></span></p><div class="g2">${fld('Autres bonus d’initiative','initMisc',{type:'number'})}</div><p class="hint" style="margin:10px 0 0">Le modificateur de Dextérité suit ta fiche. Le don Alerte (+5) et la race Harengon (bonus de maîtrise) s’ajoutent tout seuls.</p></details>
   <h2 class="sec">Points de vie</h2>
   <div class="card">
     <div class="hprow"><label class="f"><span>PV actuels</span><input id="f-hp.cur" data-p="hp.cur" type="number" inputmode="numeric" min="0" value="${esc(S.hp.cur==null?R.hpmax:S.hp.cur)}"></label><div class="slash">/ <b data-c="hpmax"></b></div><label class="f"><span>PV temporaires</span><input id="f-hp.temp" data-p="hp.temp" type="number" inputmode="numeric" min="0" value="${esc(S.hp.temp)}"></label></div>
     <div class="bar"><i data-w="hpPct"></i></div>
     <div class="hpact"><input id="hpDelta" type="number" inputmode="numeric" min="0" placeholder="Montant" aria-label="Montant de dégâts ou de soins"><button class="btn bad" data-act="dmg">Dégâts</button><button class="btn pri" data-act="heal">Soins</button></div>
-    <details><summary>Réglages des PV</summary><div class="g2">${chk('PV max calculés (moyenne du dé de vie)','hp.auto')}${fld('PV de base (si calcul désactivé)','hp.base',{type:'number'})}${fld('Bonus de PV max','hp.bonus',{type:'number'})}</div><p class="hint">PV max = base + modificateur de Constitution × niveau + bonus. En mode calcul, la base vaut <b data-c="hpauto"></b>.</p></details>
+    <details id="hpSet" ${od('hpSet')}><summary>Réglages des PV</summary><div class="g2"><label class="f"><span>Comment compter les PV</span><select id="f-hp.mode" data-p="hp.mode" data-rerender="1">${[['moyenne','Moyenne du dé'],['jets','Mes jets de dé'],['manuel','À la main']].map(o=>`<option value="${o[0]}" ${R.hpmode===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>${R.hpmode==='manuel'?fld('PV de base','hp.base',{type:'number'}):''}${fld('Bonus de PV max','hp.bonus',{type:'number'})}</div>
+    ${R.hpmode==='jets'?`<p class="hint" style="margin:10px 0 0">Niveau 1 : le maximum du dé (<b>${R.hd}</b>). À partir du niveau 2, note ton jet de d${R.hd} (ou la moyenne fixe ${R.hd/2+1}). Une case vide compte la moyenne.</p><div class="rolls">${Array.from({length:Math.max(0,R.L-1)},(_,k)=>{const l=k+2,v=(S.hp.rolls||{})[l];return `<label class="f"><span>Niv. ${l}</span><input id="f-hp.rolls.${l}" data-p="hp.rolls.${l}" type="number" inputmode="numeric" min="1" max="${R.hd}" placeholder="${R.hd/2+1}" value="${v===undefined||v===null||v===''?'':esc(v)}"></label>`;}).join('')}</div><div class="row" style="margin-top:10px"><button class="btn" data-act="roll-hp">Lancer les niveaux vides</button><button class="btn" data-act="clear-hp">Tout effacer</button></div>`:''}
+    <p class="hint" style="margin:10px 0 0">PV max = base + modificateur de Constitution × niveau + bonus. ${R.hpmode==='moyenne'?'La base vaut <b data-c="hpauto"></b>.':''} <span data-c="hp.auto.detail"></span></p></details>
   </div>
   <h2 class="sec">Dés de vie et repos</h2>
   <div class="card">
@@ -1063,10 +1186,12 @@ function vCombat(){
   <h2 class="sec">Attaques</h2>
   <div class="card">${atks||'<p class="hint" style="margin:0">Aucune attaque. Les bonus suivent tes caractéristiques et ton niveau.</p>'}<button class="btn" style="margin-top:12px" data-act="add-atk">Ajouter une attaque</button></div>
   <h2 class="sec">Ressources</h2>
-  <div class="card">${ress||'<p class="hint" style="margin:0">Rage, points de ki, utilisations de capacités… Les repos les remettent à zéro.</p>'}<button class="btn" style="margin-top:12px" data-act="add-res">Ajouter une ressource</button></div>`;
+  <div class="card">${ress||'<p class="hint" style="margin:0">Rage, points de ki, utilisations de capacités… Les repos les remettent à zéro.</p>'}
+    <label class="f" style="margin-top:12px"><span>Ajouter depuis la liste (maximum calculé selon ton niveau)</span><select id="resPick">${resOptions()}</select></label>
+    <div class="row" style="margin-top:10px"><button class="btn pri" data-act="add-res-cat">Ajouter cette capacité</button><button class="btn" data-act="add-res">Ressource manuelle</button></div></div>`;
 }
 
-let spF={cls:'auto',lvl:'all',q:''};
+let spF={cls:'auto',lvl:'all',q:''};const openDet={};const od=id=>openDet[id]?'open':'';
 const openSp=new Set();
 function spellClsCode(){
   if(/Chevalier occulte|Escroc arcanique/.test(S.sousClasse||''))return 'M';
@@ -1132,24 +1257,41 @@ function vSorts(){
   <h2 class="sec">Emplacements de sorts</h2>
   <div class="card">${slotRows||'<p class="hint" style="margin:0">Pas d’emplacement à ton niveau avec ce type de lanceur.</p>'}<p class="hint" style="margin:8px 0 0">Touche un rond plein pour dépenser un emplacement, un rond vide pour le récupérer.</p></div>
   <h2 class="sec">Mes sorts</h2>
-  <div class="card">${list||'<p class="hint" style="margin:0">Aucun sort pour l’instant. Ajoute-les depuis le catalogue ci-dessous.</p>'}</div>
-  <h2 class="sec">Ajouter un sort</h2>
-  <div class="card">
-    <div class="g2"><label class="f"><span>Liste de sorts</span><select id="spCls">${clsOpts}</select></label><label class="f"><span>Niveau</span><select id="spLvl">${lvOpts}</select></label></div>
+  <div class="card">${list||'<p class="hint" style="margin:0">Aucun sort pour l’instant. Ajoute-les depuis « Ajouter un sort » ci-dessous.</p>'}${list?'<p class="hint" style="margin:8px 0 0">Touche un sort pour voir son détail. Le rond sert à marquer un sort préparé.</p>':''}</div>
+  <details class="card" id="spCat" style="margin-top:14px" ${od('spCat')}><summary>Ajouter un sort</summary>
+    <div class="g2" style="margin-top:12px"><label class="f"><span>Liste de sorts</span><select id="spCls">${clsOpts}</select></label><label class="f"><span>Niveau</span><select id="spLvl">${lvOpts}</select></label></div>
     <label class="f" style="margin-top:10px"><span>Rechercher (français ou anglais)</span><input id="spQ" type="search" value="${esc(spF.q)}" placeholder="Boule de feu, fireball…" autocomplete="off"></label>
     <label class="f" style="margin-top:10px"><span>Sort</span><select id="spPick"></select></label>
     <div id="spPreview" style="margin-top:10px"></div>
     <div class="row" style="margin-top:10px"><button class="btn pri" data-act="add-spell">Ajouter ce sort</button><button class="btn" data-act="add-custom">Sort personnalisé</button></div>
     <p class="hint" style="margin:12px 0 0">Premier lot de ${SPELLS.length} sorts (Manuel des joueurs, avec quelques sorts de Xanathar et de Tasha). Les résumés sont courts et de ma plume : le texte exact est dans ton livre. Chaque fiche de sort reste modifiable.</p>
-  </div>`;
+  </details>`;
 }
 
+const GEAR_CAT=[['Armure matelassée','legere',11],['Armure de cuir','legere',11],['Armure de cuir clouté','legere',12],['Armure de peau','inter',12],['Chemise de mailles','inter',13],['Armure d’écailles','inter',14],['Cuirasse','inter',14],['Demi-plate','inter',15],['Broigne','lourde',14],['Cotte de mailles','lourde',16],['Clibanion','lourde',17],['Harnois','lourde',18],['Bouclier','bouclier',2]];
+const KINDS=[['legere','Armure légère'],['inter','Armure intermédiaire'],['lourde','Armure lourde'],['bouclier','Bouclier'],['objet','Objet (bonus libre)']];
+function gearOptions(){return '<option value="">— Choisir —</option>'+GEAR_CAT.map((g,i)=>`<option value="${i}">${esc(g[0])} (${g[1]==='bouclier'?'+2':'CA '+g[2]})</option>`).join('');}
+function gearHTML(){
+  const L=S.gear||[];
+  if(!L.length)return '<p class="hint" style="margin:0">Aucun équipement lié à ta fiche.</p>';
+  return L.map((g,i)=>{
+    const k='gear.'+i+'.',arm=g.kind==='legere'||g.kind==='inter'||g.kind==='lourde';
+    return `<div class="item"><div class="srow">${fld('Nom',k+'name',{ph:'Cotte de mailles +1',cls:'grow'})}${del('gear',i,'Retirer cet équipement')}</div>
+    <div class="g3">${sel('Type',k+'kind',KINDS,{re:1})}${fld(arm?'CA de l’armure':'Bonus de CA',k+'ac',{type:'number'})}${fld(arm?'Bonus magique':'Bonus de CA en plus',k+'plus',{type:'number'})}${fld('Bonus de PV max',k+'hp',{type:'number'})}</div>
+    ${chk('Porté (pris en compte sur la fiche)',k+'on')}</div>`;}).join('');
+}
 function vSac(){
   const coins=[['pc','PC','cuivre'],['pa','PA','argent'],['pe','PE','électrum'],['po','PO','or'],['pp','PP','platine']];
   return `<h2 class="sec">Monnaies</h2>
   <div class="card"><div class="coins">${coins.map(c=>`<label class="f"><span>${c[1]} <small>${c[2]}</small></span><input id="f-coins.${c[0]}" data-p="coins.${c[0]}" type="number" inputmode="numeric" value="${esc(S.coins[c[0]])}"></label>`).join('')}</div></div>
-  <h2 class="sec">Équipement et objets</h2>
-  <label class="f"><span class="hint" style="margin:0">Une ligne par objet : nom, effets, valeur, ce que tu veux.</span><textarea id="f-items" class="biggie" data-p="items" placeholder="Épée longue — 1d8 tranchant, polyvalente (1d10)&#10;Potion de soins — 2d4+2 PV&#10;Corde de chanvre, 15 m">${esc(S.items)}</textarea></label>`;
+  <h2 class="sec">Équipé</h2>
+  <p class="hint">L’armure, le bouclier et les objets magiques ci-dessous modifient ta classe d’armure et tes PV max sur la fiche, tant que « Porté » est coché.</p>
+  <div class="card">${gearHTML()}
+    <label class="f" style="margin-top:12px"><span>Ajouter un équipement courant</span><select id="gearPick">${gearOptions()}</select></label>
+    <div class="row" style="margin-top:10px"><button class="btn pri" data-act="add-gear-cat">Ajouter</button><button class="btn" data-act="add-gear">Objet libre</button></div></div>
+  <label class="f" style="margin-top:14px"><span class="hint" style="margin:0">Autres objets portés (notes libres) : armes, bijoux…</span><textarea id="f-equipped" data-p="equipped" rows="6" placeholder="Épée longue — 1d8 tranchant&#10;Cotte de mailles — CA 16&#10;Anneau de protection (harmonisé)">${esc(S.equipped)}</textarea></label>
+  <h2 class="sec">Dans le sac</h2>
+  <label class="f"><span class="hint" style="margin:0">Une ligne par objet : nom, effets, valeur, ce que tu veux.</span><textarea id="f-items" class="biggie" data-p="items" placeholder="Potion de soins — 2d4+2 PV&#10;Corde de chanvre, 15 m&#10;Rations (5 jours)">${esc(S.items)}</textarea></label>`;
 }
 
 let ftF={q:''};
@@ -1183,6 +1325,8 @@ function vNotes(){
   <div style="display:grid;gap:12px">${txt('Traits de caractère','notes.traits','',3)}${txt('Idéaux','notes.ideaux','',3)}${txt('Liens','notes.liens','',3)}${txt('Défauts','notes.defauts','',3)}</div>
   <h2 class="sec">Aptitudes</h2>
   <div style="display:grid;gap:12px">${txt('Aptitudes de classe, de race et dons','notes.aptitudes','',8)}${txt('Maîtrises et langues','notes.maitrises','Armures, armes, outils, langues…',5)}</div>
+  <h2 class="sec">Notes de scénario</h2>
+  ${txt('Intrigue, PNJ rencontrés, indices, lieux, quêtes en cours','notes.scenario','Session 1 : …',10)}
   <h2 class="sec">Notes libres</h2>
   ${txt('Histoire du personnage, contacts, notes de campagne','notes.libre','',10)}`;
 }
@@ -1200,9 +1344,49 @@ function render(){
 }
 
 /* ---------- Sauvegarde par code ---------- */
+/* ---------- Portrait ---------- */
+function setPhoto(file){
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    try{
+      const n=256,w=img.naturalWidth,h=img.naturalHeight,m=Math.min(w,h);
+      const cv=document.createElement('canvas');cv.width=cv.height=n;
+      cv.getContext('2d').drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,n,n);
+      S.photo=cv.toDataURL('image/jpeg',.82);
+      redo();toast('Portrait enregistré.');
+    }catch(err){toast('Image illisible.');}
+    URL.revokeObjectURL(url);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);toast('Image illisible.');};
+  img.src=url;
+}
+
+/* ---------- Sauvegarde par fichier ---------- */
+const APP_VER='5';
+function fileName(){const d=new Date();return 'fiches-dnd-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';}
+async function saveFile(name,text){
+  try{
+    if(window.claude&&claude.use){const d=await claude.use('downloads');if(d){await d.save({filename:name,data:text});return true;}}
+  }catch(e){if(e&&e.code==='declined')return false;}
+  try{
+    const b=new Blob([text],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true;
+  }catch(e){return false;}
+}
+function importFile(f){
+  const r=new FileReader();
+  r.onload=()=>{try{const n=importCode(r.result);save();flush();closeSheet();render();toast(n+' fiche'+(n>1?'s':'')+' restaurée'+(n>1?'s':'')+'.');}catch(e){toast('Fichier illisible : choisis un fichier exporté par cette application.');}};
+  r.onerror=()=>toast('Lecture du fichier impossible.');
+  r.readAsText(f);
+}
+async function askPersist(){
+  try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist();}catch(e){}
+}
+
 const enc=s=>{const b=new TextEncoder().encode(s);let x='';b.forEach(c=>{x+=String.fromCharCode(c);});return btoa(x);};
 const dec=s=>{const x=atob(s);return new TextDecoder().decode(Uint8Array.from(x,c=>c.charCodeAt(0)));};
-const makeCode=()=>'FDND1:'+enc(JSON.stringify({v:1,chars:DB.order.map(id=>DB.chars[id])}));
+const makeCode=()=>'FDND1:'+enc(JSON.stringify({v:1,chars:DB.order.map(id=>Object.assign({},DB.chars[id],{photo:''}))}));
+const makeFile=()=>JSON.stringify({v:1,app:'fiches-dnd',chars:DB.order.map(id=>DB.chars[id])});
 function importCode(raw){
   let t=String(raw||'').trim();
   if(!t)throw new Error('vide');
@@ -1245,13 +1429,19 @@ function renderSheet(){
     <div class="row" style="margin-top:10px"><button class="btn pri" data-act="new">Nouveau</button><button class="btn" data-act="dup">Dupliquer l’actif</button><button class="btn bad" data-act="delchar">${pendingDel===DB.current?'Confirmer la suppression':'Supprimer l’actif'}</button></div>
     <h2 class="sec">Sauvegarde</h2>
     <p class="hint">Tes fiches sont enregistrées dans ce navigateur, sur cet appareil. Le code ci-dessous contient toutes tes fiches : garde-le dans tes notes ou envoie-le-toi. Dernière sauvegarde : ${last}.</p>
-    <button class="btn pri" data-act="copy">Copier mon code de sauvegarde</button>
+    <div class="row"><button class="btn pri grow" data-act="copy">Copier mon code</button><button class="btn grow" data-act="export-file">Exporter un fichier</button></div>
+    ${navigator.share?'<button class="btn" style="margin-top:10px" data-act="share-code">Envoyer mon code à…</button>':''}
     <label class="f" style="margin-top:10px"><span>Code (sélectionne-le si la copie échoue)</span><textarea id="codeBox" readonly rows="3" placeholder="Le code apparaît ici après avoir touché le bouton."></textarea></label>
+    <p class="hint" style="margin-top:10px">Le code est court et sans les portraits. Le fichier contient tout, portraits compris : range-le dans tes fichiers, ton cloud ou envoie-le-toi.</p>
     <h2 class="sec">Restaurer</h2>
+    <label class="btn" style="margin-bottom:10px">Restaurer depuis un fichier<input id="importFile" class="vh" type="file" accept=".json,.txt,application/json,text/plain"></label>
     <label class="f"><span>Colle un code de sauvegarde</span><textarea id="restoreBox" rows="3" placeholder="FDND1:…"></textarea></label>
     <button class="btn" style="margin-top:10px" data-act="restore">Restaurer les fiches</button>
     <p class="hint" style="margin-top:10px">Une fiche restaurée s’ajoute à la liste ; si elle existe déjà, elle arrive en copie. Rien n’est écrasé.</p>
+    <h2 class="sec">À propos</h2>
+    <p class="hint">Version ${APP_VER}. Stockage protégé du navigateur : <b id="persistState">…</b></p>
   </div>`;
+  (async()=>{let t='inconnu';try{if(navigator.storage&&navigator.storage.persisted)t=(await navigator.storage.persisted())?'oui':'non (le navigateur peut vider les données s’il manque de place : exporte régulièrement)';}catch(e){}const el=$('#persistState');if(el)el.textContent=t;})();
 }
 
 /* ---------- Événements ---------- */
@@ -1259,6 +1449,12 @@ function onInput(e){
   const el=e.target,p=el.dataset&&el.dataset.p;
   if(!p)return;
   let v=el.type==='checkbox'?el.checked:el.value;
+  if(p.indexOf('hp.rolls.')===0){
+    if(!S.hp.rolls)S.hp.rolls={};
+    const l=p.slice(9);
+    if(el.value==='')delete S.hp.rolls[l];else S.hp.rolls[l]=Math.max(1,Math.min(compute(S).hd,Math.floor(Number(el.value))||1));
+    commit();return;
+  }
   if(el.type==='number')v=el.value===''?0:Number(el.value);
   else if(el.dataset.num)v=Number(v);
   set(p,v);commit();
@@ -1278,15 +1474,18 @@ document.addEventListener('change',e=>{
     else{if(p==='historique')applyBg();redo();}
     return;
   }
+  if(el.id==='photoIn'){if(el.files&&el.files[0])setPhoto(el.files[0]);el.value='';return;}
+  if(el.id==='importFile'){if(el.files&&el.files[0])importFile(el.files[0]);el.value='';return;}
   onInput(e);
   const p=ds.p;
+  if(p==='hp.mode'){S.hp.auto=S.hp.mode!=='manuel';redo();return;}
   if(p==='race'){const r=applyRace();redo();if(r)toast(r.b?'Race appliquée : vitesse et bonus mis à jour.':'Race appliquée : répartis tes bonus (+2 et +1, ou +1 +1 +1) dans les cases Bonus.');}
   else if(p==='historique'){applyBg();redo();}
   else if(p==='classe'){const c=CLASSES[S.classe];if(c)AB.forEach(a=>{S.saveProf[a]=c.saves.includes(a);});S.sousClasse='';S.sousLibre=false;redo();}
   else if(ds.rerender)redo();
 });
 document.addEventListener('input',e=>{if(e.target.id==='spQ'){spF.q=e.target.value;fillPick();showPreview();}if(e.target.id==='ftQ'){ftF.q=e.target.value;fillFeatPick();showFeatPreview();}});
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.sp){if(d.open)openSp.add(d.dataset.sp);else openSp.delete(d.dataset.sp);}},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.tagName==='DETAILS'&&d.id){openDet[d.id]=d.open;return;}if(d&&d.dataset&&d.dataset.sp){if(d.open)openSp.add(d.dataset.sp);else openSp.delete(d.dataset.sp);}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();});
 
 document.addEventListener('click',e=>{
@@ -1320,15 +1519,30 @@ document.addEventListener('click',e=>{
       const l=+t.dataset.lvl,max=R.slotsMax[l-1];let u=Math.min(max,+S.spells.slotUsed[l]||0);
       u=t.dataset.avail==='1'?Math.min(max,u+1):Math.max(0,u-1);
       S.spells.slotUsed[l]=u;redo();break;}
-    case 'add-atk':S.attacks.push({name:'',ab:'for',prof:true,addMod:true,misc:0,dmgMisc:0,dice:'1d8',type:''});redo();break;
+    case 'add-atk':S.attacks.push({name:'',ab:'for',prof:true,addMod:true,misc:0,dmgMisc:0,dice:'1d8',type:'',range:''});redo();break;
+    case 'add-gear':S.gear.push({id:uid(),name:'',kind:'objet',ac:0,plus:0,hp:0,on:true});redo();break;
+    case 'add-gear-cat':{const k=$('#gearPick').value;if(k===''){toast('Choisis un équipement dans la liste.');break;}const g=GEAR_CAT[+k];S.gear.push({id:uid(),name:g[0],kind:g[1],ac:g[2],plus:0,hp:0,on:true});redo();toast(g[0]+' ajouté et pris en compte dans ta CA.');break;}
     case 'add-res':S.resources.push({name:'',max:1,used:0,rest:'long'});redo();break;
+    case 'add-res-cat':{
+      const k=$('#resPick').value;
+      if(!k){toast('Choisis une capacité dans la liste.');break;}
+      const e=RES_CAT.find(x=>x.key===k);
+      if(S.resources.some(r=>r.auto===k)){toast(e.n+' est déjà dans tes ressources.');break;}
+      const a=resAuto(k,R.L,R.m,R.pb);
+      S.resources.push({name:e.n,max:a.max,used:0,rest:a.rest,auto:k});redo();
+      toast(a.max===0?e.n+' : pas encore disponible à ton niveau (niveau '+e.minL+').':e.n+' ajouté.');break;}
+    case 'res-manual':{delete S.resources[i].auto;redo();break;}
+    case 'roll-hp':{if(!S.hp.rolls)S.hp.rolls={};for(let l=2;l<=R.L;l++)if(S.hp.rolls[l]===undefined)S.hp.rolls[l]=1+Math.floor(Math.random()*R.hd);redo();toast('Niveaux vides lancés (d'+R.hd+').');break;}
+    case 'clear-hp':{S.hp.rolls={};redo();break;}
+    case 'levelup':{if(R.L<20){S.niveau=R.L+1;redo();toast('Niveau '+(R.L+1)+' ! Pense à noter tes PV et tes nouvelles capacités.');}break;}
+    case 'photo-del':{S.photo='';redo();break;}
     case 'add-spell':{
       const k=$('#spPick').value;
       if(k===''){toast('Choisis un sort dans la liste.');break;}
       const c=SPELLS[+k];
       if(S.spells.list.some(x=>x.name===c.name)){toast(c.name+' est déjà dans ta liste.');break;}
       const ns={id:uid(),name:c.name,vo:c.vo,lvl:c.lvl,prep:false,school:c.school,cast:c.cast,range:c.range,dur:c.dur,comp:c.comp,dmg:c.dmg,notes:c.desc};
-      S.spells.list.push(ns);openSp.add(ns.id);redo();toast(c.name+' ajouté.');break;}
+      S.spells.list.push(ns);openDet.spCat=true;redo();toast(c.name+' ajouté.');break;}
     case 'add-custom':{
       const ns={id:uid(),name:'',lvl:spF.lvl==='all'?1:+spF.lvl,prep:false,school:'',cast:'1 action',range:'',dur:'',comp:'',dmg:'',notes:''};
       S.spells.list.push(ns);openSp.add(ns.id);redo();break;}
@@ -1358,6 +1572,8 @@ document.addEventListener('click',e=>{
       DB.lastBackup=Date.now();flush();renderBanner();
       (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(code):Promise.reject()).then(()=>toast('Code copié. Colle-le dans tes notes.')).catch(()=>toast('Copie automatique impossible : le code est sélectionné, copie-le à la main.'));
       break;}
+    case 'export-file':{saveFile(fileName(),makeFile()).then(ok=>{if(ok){DB.lastBackup=Date.now();flush();renderBanner();renderSheet();toast('Fichier prêt : garde-le au chaud.');}});break;}
+    case 'share-code':{if(navigator.share)navigator.share({title:'Mes fiches D&D',text:makeCode()}).then(()=>{DB.lastBackup=Date.now();flush();renderBanner();}).catch(()=>{});break;}
     case 'restore':{
       try{const n=importCode($('#restoreBox').value);save();flush();closeSheet();render();toast(n+' fiche'+(n>1?'s':'')+' restaurée'+(n>1?'s':'')+'.');}
       catch(err){toast('Code illisible. Colle le code complet, sans rien ajouter.');}
@@ -1365,7 +1581,7 @@ document.addEventListener('click',e=>{
   }
 });
 
-loadDB();
+loadDB();askPersist();
 if(!storageOK)$('#warn').hidden=false;
 render();
 </script>
