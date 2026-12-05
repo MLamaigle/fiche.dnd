@@ -1,20 +1,5 @@
-<!doctype html>
-<html>
-<head>
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>
-:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
-img{max-width:100%}
-[hidden]:not([hidden=until-found i]){display:none!important}
-</style>
-</head>
-<body><title>Fiches de personnage D&amp;D</title>
+<!doctype html><html><head><link rel="manifest" href="./manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fiches de personnage D&amp;D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -113,6 +98,8 @@ input[type=number]{font-variant-numeric:tabular-nums}
 .hprow .slash{font-size:22px;padding-bottom:8px;font-variant-numeric:tabular-nums}
 .hprow input{font-size:22px;font-weight:700;text-align:center}
 .bar{height:10px;border-radius:6px;background:var(--surface2);margin:12px 0;overflow:hidden}
+.btn[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bar.over i{background:var(--bad)}
 .bar i{display:block;height:100%;background:var(--good);width:100%;transition:width .2s}
 .hpact{display:flex;gap:8px}
 .hpact input{flex:1;text-align:center}
@@ -652,7 +639,95 @@ const SPELL_RAW=[
 "Invulnérabilité|Invulnerability|9|Ab|M|a|P|C 10 min|V,S,M||Immunité à tous les dégâts.",
 "Métamorphose suprême|True Polymorph|9|Tr|BMO|a|9 m|C 1 heure|V,S,M||Transforme une créature ou un objet.",
 "Mot de pouvoir guérisseur|Power Word Heal|9|Ev|B|a|Ct|I|V,S||Rend tous les PV et lève des états.",
-"Cri psychique|Psychic Scream|9|En|BEMO|a|27 m|I|S|14d6 psychique|Étourdit et blesse jusqu'à dix créatures."
+"Cri psychique|Psychic Scream|9|En|BEMO|a|27 m|I|S|14d6 psychique|Étourdit et blesse jusqu'à dix créatures.",
+"Bourrasque|Gust|0|Tr|DEM|a|9 m|I|V,S||Pousse une créature moyenne ou petite, déplace un objet léger ou crée un souffle d'air.",
+"Lien avec la bête|Beast Bond|1|Di|DR|a|Ct|C 10 min|V,S,M||Lien télépathique avec une bête : tu perçois par ses sens et gagnes un avantage contre ses ennemis proches.",
+"Provocation de la peur|Cause Fear|1|Ne|OM|a|18 m|C 1 min|V||Une créature ratant sa sauvegarde de Sagesse est effrayée.",
+"Trait du chaos|Chaos Bolt|1|Ev|E|a|36 m|I|V,S|2d8 + type aléatoire|Attaque de sort aux dégâts de type tiré au hasard, qui peut rebondir.",
+"Secousse sismique|Earth Tremor|1|Ev|BDEM|a|3 m|I|V,S|1d6 contondant|Secousse autour de toi : dégâts, chute à terre et sol difficile.",
+"Collet|Snare|1|Ab|ADMR|1 minute|Ct|8 heures|S,M||Piège invisible au sol qui entrave et suspend la première créature qui le déclenche.",
+"Frappe du zéphyr|Zephyr Strike|1|Tr|R|b|P|C 1 min|V||Déplacements sans attaque d'opportunité, vitesse accrue et un coup avantageux avec dégâts de force en plus.",
+"Brûlure d'Aganazzar|Aganazzar's Scorcher|2|Ev|EM|a|9 m|I|V,S,M|3d8 feu|Ligne de flammes de 9 m sur 1,50 m ; sauvegarde de Dextérité pour moitié.",
+"Souffle du dragon|Dragon's Breath|2|Tr|EM|b|Ct|C 1 min|V,S,M|3d6 (type choisi)|Une créature touchée peut cracher un souffle de dragon par action.",
+"Tourbillon de poussière|Dust Devil|2|In|DEM|a|18 m|C 1 min|V,S,M|1d8 contondant|Tourbillon mobile qui blesse et repousse les créatures voisines.",
+"Entrave de la terre|Earthbind|2|Tr|DEOM|a|90 m|C 1 min|V||Une créature volante ratant sa sauvegarde voit sa vitesse de vol chuter et descend au sol.",
+"Esprit guérisseur|Healing Spirit|2|In|DR|b|18 m|C 1 min|V,S|1d6 soins|Esprit qui soigne les créatures qui s'en approchent.",
+"Poigne de terre de Maximilien|Maximilian's Earthen Grasp|2|Tr|EM|a|9 m|C 1 min|V,S,M|2d6 contondant|Main de terre qui saisit et entrave une créature.",
+"Pointe psychique|Mind Spike|2|Di|EOM|a|18 m|C 1 min|S|3d8 psychique|Dégâts psychiques ; tu connais la position de la cible tant que tu te concentres.",
+"Lame d'ombre|Shadow Blade|2|Il|EOM|b|P|C 1 min|V,S|2d8 psychique|Épée d'ombre à finesse, avantage dans la pénombre, lançable.",
+"Écriture céleste|Skywrite|2|Tr|ABDM|a|Vue|C 1 heure|V,S*||Écris jusqu'à dix mots dans les nuages.",
+"Essaim de boules de neige de Snilloc|Snilloc's Snowball Swarm|2|Ev|EM|a|27 m|I|V,S,M|3d6 froid|Explosion de boules de neige sur de petites zones.",
+"Vent protecteur|Warding Wind|2|Ev|BDEM|a|P (rayon 3 m)|C 10 min|V||Vent qui gêne les projectiles, les créatures et éteint les flammes.",
+"Convocation de bête|Summon Beast|2|In|DR|a|27 m|C 1 heure|V,S,M||Invoque un esprit de bête (air, terre ou eau) qui combat à tes côtés.",
+"Fouet mental de Tasha|Tasha's Mind Whip|2|En|EM|a|27 m|1 round|V|3d6 psychique|Dégâts psychiques ; la cible n'a qu'une seule action possible à son prochain tour.",
+"Sieste|Catnap|3|En|ABEM|a|9 m|10 min|S,M||Jusqu'à trois consentants s'endorment 10 minutes et gagnent les bénéfices d'un repos court.",
+"Ennemis à foison|Enemies Abound|3|En|BEOM|a|36 m|C 1 min|V,S||Une créature ratant sa sauvegarde d'Intelligence ne reconnaît plus ses alliés.",
+"Éruption de terre|Erupting Earth|3|Tr|DEM|a|36 m|I|V,S,M|3d12 contondant|Colonne de sol qui jaillit sur un cube de 6 m et rend le terrain difficile.",
+"Flèches enflammées|Flame Arrows|3|Tr|ADEMR|a|Ct|C 1 heure|V,S|+1d6 feu|Jusqu'à douze munitions infligent 1d6 de feu en plus.",
+"Transfert de vie|Life Transference|3|Ne|CM|a|9 m|I|V,S|4d8 nécrotique|Tu subis des dégâts nécrotiques pour soigner une créature du double.",
+"Météores miniatures de Melf|Melf's Minute Meteors|3|Ev|EM|a|P|C 10 min|V,S,M|2d6 feu|Six météores que tu lances par action bonus.",
+"Convocation de démons mineurs|Summon Lesser Demons|3|In|OM|a|18 m|C 1 heure|V,S,M||Invoque des démons mineurs ; ils peuvent se retourner contre toi si tu perds la concentration.",
+"Pas de tonnerre|Thunder Step|3|In|EOM|a|27 m|I|V|3d10 tonnerre|Téléportation sur 27 m, avec une explosion de tonnerre au départ.",
+"Raz-de-marée|Tidal Wave|3|In|DEM|a|36 m|I|V,S,M|4d8 contondant|Vague de 9 m de long qui blesse et renverse.",
+"Minuscule serviteur|Tiny Servant|3|Tr|AM|1 minute|Ct|8 heures|V,S||Anime un objet minuscule en serviteur fidèle.",
+"Mur de sable|Wall of Sand|3|Ev|M|a|27 m|C 10 min|V,S,M||Mur de sable qui bloque la vue et ralentit.",
+"Mur d'eau|Wall of Water|3|Ev|DEM|a|18 m|C 10 min|V,S,M||Mur d'eau qui gêne les projectiles et affaiblit le feu.",
+"Forteresse de l'intellect|Intellect Fortress|3|Ab|ABEOM|a|9 m|C 1 min|V|Résistance psychique|Résistance aux dégâts psychiques et avantage aux sauvegardes d'Int, Sag et Cha.",
+"Linceul spirituel|Spirit Shroud|3|Ne|CPOM|b|P|C 1 min|V,S|1d8 (radiant, nécrotique ou froid)|Tes attaques infligent des dégâts en plus et empêchent les soins.",
+"Convocation de fey|Summon Fey|3|In|DOMR|a|27 m|C 1 heure|V,S,M||Invoque un esprit féerique qui combat à tes côtés.",
+"Convocation de rejeton d'ombre|Summon Shadowspawn|3|In|OM|a|27 m|C 1 heure|V,S,M||Invoque un esprit d'ombre (fureur, désespoir ou peur).",
+"Convocation de mort-vivant|Summon Undead|3|Ne|OM|a|27 m|C 1 heure|V,S,M||Invoque un esprit mort-vivant (fantôme, putride ou squelettique).",
+"Charme-monstre|Charm Monster|4|En|BDEOM|a|9 m|1 heure|V,S||Charme une créature, avec avantage à la sauvegarde si tu la combats.",
+"Fléau élémentaire|Elemental Bane|4|Tr|DOM|a|27 m|C 1 min|V,S|+2d6|La cible perd sa résistance à un type d'énergie et subit des dégâts en plus.",
+"Monture supérieure|Find Greater Steed|4|In|P|10 minutes|9 m|I|V,S||Appelle un destrier extraordinaire (griffon, pégase…) comme monture.",
+"Gardien de la nature|Guardian of Nature|4|Tr|DR|b|P|C 1 min|V||Forme de bête ou d'arbre aux avantages offensifs ou défensifs.",
+"Ombre de Moil|Shadow of Moil|4|Ne|O|a|P|C 1 min|V,S,M|2d8 nécrotique|Aura d'ombre : tu es voilé, résistes au radiant et blesses ceux qui te frappent au contact.",
+"Éclat écœurant|Sickening Radiance|4|Ev|EOM|a|36 m|C 10 min|V,S|4d10 radiant|Zone de lumière verte qui blesse et accumule l'épuisement.",
+"Sphère de tempête|Storm Sphere|4|Ev|EM|a|45 m|C 1 min|V,S|2d6 contondant, 4d6 foudre|Sphère de tempête qui frappe d'éclairs ciblés à chaque tour.",
+"Convocation de démon majeur|Summon Greater Demon|4|In|OM|a|18 m|C 1 heure|V,S,M||Invoque un démon qui obéit tant que tu le contrôles.",
+"Sphère aqueuse|Watery Sphere|4|In|DEM|a|27 m|C 1 min|V,S,M||Sphère d'eau qui entraîne et immobilise des créatures.",
+"Convocation d'aberration|Summon Aberration|4|In|OM|a|27 m|C 1 heure|V,S,M||Invoque un esprit aberrant qui combat à tes côtés.",
+"Convocation de créature artificielle|Summon Construct|4|In|AM|a|27 m|C 1 heure|V,S,M||Invoque un esprit de construction (argile, métal ou pierre).",
+"Convocation d'élémentaire|Summon Elemental|4|In|DMR|a|27 m|C 1 heure|V,S,M||Invoque un esprit élémentaire (air, terre, feu ou eau).",
+"Contrôle des vents|Control Winds|5|Tr|DEM|a|90 m|C 1 heure|V,S||Contrôle le vent dans un cube de 30 m.",
+"Danse macabre|Danse Macabre|5|Ne|OM|a|18 m|C 1 heure|V,S||Anime des cadavres ou des squelettes qui t'obéissent.",
+"Aube|Dawn|5|Ev|CM|a|18 m|C 1 min|V,S,M|4d10 radiant|Cylindre de lumière que tu déplaces : dégâts radiants.",
+"Énervation|Enervation|5|Ne|EOM|a|18 m|C 1 min|V,S|4d8 nécrotique|Drain de vie qui te soigne de la moitié des dégâts.",
+"Immolation|Immolation|5|Ev|EM|a|27 m|C 1 min|V|7d6 feu|Flammes qui consument une créature et peuvent exploser.",
+"Appel infernal|Infernal Calling|5|In|OM|1 minute|27 m|C 1 heure|V,S,M||Appelle un diable ou un démon à ton service, avec un risque de perdre son contrôle.",
+"Maelström|Maelstrom|5|Ev|D|a|36 m|C 1 min|V,S,M|6d6 contondant|Tourbillon d'eau qui entraîne et blesse.",
+"Déluge d'énergie négative|Negative Energy Flood|5|Ne|OM|a|18 m|I|V,M|5d12 nécrotique|Énergie négative sur une créature ; elle peut se relever en zombie.",
+"Amélioration de compétence|Skill Empowerment|5|Tr|ABEM|a|Ct|C 1 heure|V,S||Une créature gagne la maîtrise, ou l'expertise, d'une compétence.",
+"Parasites synaptiques|Synaptic Static|5|En|BEOM|a|36 m|I|V,S|8d6 psychique|Explosion mentale : dégâts psychiques et malus aux jets pendant 1 minute.",
+"Transmutation de la roche|Transmute Rock|5|Tr|ADM|a|36 m|Jusqu'à dissipation|V,S,M||Change la pierre en boue ou la boue en pierre.",
+"Mur de lumière|Wall of Light|5|Ev|EOM|a|36 m|C 10 min|V,S,M|4d8 radiant|Mur lumineux qui aveugle et peut projeter un rayon.",
+"Convocation de céleste|Summon Celestial|5|In|CP|a|27 m|C 1 heure|V,S,M||Invoque un esprit céleste (vengeur ou défenseur).",
+"Os de la terre|Bones of the Earth|6|Tr|D|a|36 m|I|V,S|6d6 perforant|Piliers de roc qui jaillissent et peuvent emprisonner.",
+"Création d'homoncule|Create Homunculus|6|Tr|M|1 heure|Ct|I|V,S,M||Crée un homoncule loyal qui te sert de messager et d'espion.",
+"Bosquet druidique|Druid Grove|6|Ab|D|10 minutes|Ct|24 heures|V,S,M||Protège une zone de pièges naturels et de protections.",
+"Investiture de flamme|Investiture of Flame|6|Tr|DEOM|a|P|C 10 min|V,S|4d8 feu|Immunité au feu, résistance au froid, aura de chaleur et lignes de flammes.",
+"Investiture de glace|Investiture of Ice|6|Tr|DEOM|a|P|C 10 min|V,S|4d6 froid|Immunité au froid, résistance au feu, sol glacé et cône de givre.",
+"Investiture de pierre|Investiture of Stone|6|Tr|DEOM|a|P|C 10 min|V,S||Résistance aux dégâts physiques non magiques et tremblements de terre.",
+"Investiture de vent|Investiture of Wind|6|Tr|DEOM|a|P|C 10 min|V,S|2d10 contondant|Vol, vent qui repousse les projectiles et rafales de vent.",
+"Prison mentale|Mental Prison|6|Il|EOM|a|18 m|C 1 min|S|5d10 psychique|Prison illusoire : dégâts psychiques si la cible bouge ou en sort.",
+"Protection primordiale|Primordial Ward|6|Ab|D|a|P|C 1 min|V,S||Résistances élémentaires, et immunité temporaire en réaction.",
+"Cage d'âme|Soul Cage|6|Ne|OM|r|18 m|8 heures|V,S,M||Capture l'âme d'un humanoïde mourant dans une cage pour en tirer des pouvoirs.",
+"Convocation de fiélon|Summon Fiend|6|In|OM|a|27 m|C 1 heure|V,S,M||Invoque un esprit fiélon (démon, diable ou yugoloth).",
+"Apparence d'outre-monde de Tasha|Tasha's Otherworldly Guise|6|Tr|EOM|b|P|C 1 min|V,S,M||Forme céleste ou fiélone : résistances, vol et bonus d'attaque.",
+"Couronne d'étoiles|Crown of Stars|7|Ev|EOM|a|P|1 heure|V,S|4d12 radiant|Sept étoiles autour de toi, lancées une à une par action bonus.",
+"Mot de pouvoir douleur|Power Word Pain|7|En|EOM|a|18 m|I|V||Une créature de 100 PV ou moins est accablée par la douleur.",
+"Temple des dieux|Temple of the Gods|7|In|C|1 heure|36 m|24 heures|V,S,M||Crée un temple divin offrant des bénéfices à ceux qui s'y reposent.",
+"Tourbillon|Whirlwind|7|Ev|DEM|a|90 m|C 1 min|V,M|10d6 contondant|Cyclone qui projette les créatures et peut t'emporter.",
+"Rêve du voile bleu|Dream of the Blue Veil|7|In|BEOM|10 minutes|6 m|6 heures|V,S,M||Envoie des créatures consentantes vivre une aventure dans un autre monde.",
+"Flétrissement horrible d'Abi-Dalzim|Abi-Dalzim's Horrid Wilting|8|Ne|EM|a|45 m|I|V,S,M|12d8 nécrotique|Draine l'eau des créatures ; très efficace sur plantes et élémentaires d'eau.",
+"Dragon illusoire|Illusory Dragon|8|Il|M|a|36 m|C 1 min|S|7d6 (type au choix)|Dragon d'illusion qui attaque et peut souffler.",
+"Ténèbres affolantes|Maddening Darkness|8|Ev|OM|a|45 m|C 10 min|V,M|8d8 psychique|Ténèbres où les cris poussent à la folie.",
+"Puissante forteresse|Mighty Fortress|8|In|M|1 minute|1,6 km|7 jours|V,S,M||Fait surgir une forteresse avec ses serviteurs.",
+"Lame du désastre|Blade of Disaster|9|In|EOM|b|18 m|C 1 min|V,S|4d12 force|Lame de force qui frappe deux fois par action bonus.",
+"Métamorphose de masse|Mass Polymorph|9|Tr|BEM|a|36 m|C 1 heure|V,S,M||Transforme jusqu'à dix créatures en bêtes.",
+"Pas lointain|Far Step|5|In|EOM|b|P|C 1 min|V||Téléportation sur 18 m à chaque tour.",
+"Arme sacrée|Holy Weapon|5|Ev|CP|b|Ct|C 1 heure|V,S|2d8 radiant|Arme bénie : dégâts radiants en plus, et explosion aveuglante si tu la brises.",
+"Dispersion|Scatter|6|In|EOM|a|36 m|I|V||Téléporte au hasard jusqu'à cinq créatures."
 ];
 const SPELLS=SPELL_RAW.map(l=>{
   const f=l.split('|');
@@ -805,6 +880,193 @@ const FEAT_RAW=[
 "Télépathe|Telepathic||Tasha|+1 Int, Sag ou Cha. Parle par télépathie à 18 m et lance Détection des pensées."
 ];
 const FEATS=FEAT_RAW.map(l=>{const f=l.split('|');return {name:f[0],vo:f[1],prereq:f[2],src:f[3],desc:f[4]};});
+const KNOWN={'Barde':[4,5,6,7,8,9,10,11,12,14,15,15,16,18,19,19,20,22,22,22],'Ensorceleur':[2,3,4,5,6,7,8,9,10,11,12,12,13,13,14,14,15,15,15,15],'Occultiste':[2,3,4,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15],'Rôdeur':[0,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11]};
+const INF_CAT=[
+['Arme améliorée',2,'Arme simple ou de guerre : +1 aux jets d’attaque et de dégâts (+2 à partir du niveau 10). Arme à distance : munitions ou non.'],
+['Armure de force magique',2,'Armure : charges (max. mod. d’Int) pour avantage à un test ou jet de sauvegarde de Force ; réaction pour ne pas être jeté à terre.'],
+['Défense améliorée',2,'Armure ou bouclier : +1 à la CA (+2 à partir du niveau 10).'],
+['Focalisateur arcanique amélioré',2,'Baguette, bâton ou verge : +1 aux jets d’attaque des sorts (+2 niveau 10), ignore la couverture partielle. Sert de focalisateur arcanique.'],
+['Aiguiseur d’esprit',2,'Armure ou habit : 4 charges ; quand tu rates un jet de Constitution de concentration, une réaction dépense une charge et le jet est réussi.'],
+['Serviteur homoncule',2,'Objet de valeur ≥ 100 po : crée un homoncule loyal qui t’obéit (statistiques dans le livre).'],
+['Tir répété',2,'Arme à distance à munitions : +1 attaque et dégâts, crée sa propre munition magique, ignore la propriété de chargement.'],
+['Réplique d’objet magique',2,'Reproduit un objet magique du tableau de l’artificier (choisis l’objet et note-le dans le champ).'],
+['Arme boomerang',2,'Arme de lancer : +1 attaque et dégâts, revient dans la main après le lancer.'],
+['Bottes du chemin sinueux',6,'Bottes (syntonisation) : +1,5 m de vitesse ; action bonus pour te téléporter (4,5 m) sur un espace que tu occupais au tour précédent.'],
+['Arme radieuse',6,'Arme (syntonisation) : +1 attaque et dégâts, émet une lumière vive de 9 m, 4 charges pour aveugler l’attaquant en réaction.'],
+['Bouclier de répulsion',6,'Bouclier (syntonisation) : +1 CA ; réaction quand une attaque de contact te touche, repousse l’attaquant de 4,5 m (charge).'],
+['Armure résistante',6,'Armure : résistance à un type de dégâts choisi à l’infusion.'],
+['Anneau de recharge de sorts',6,'Anneau (syntonisation) : une fois par aube, récupère un emplacement de sort d’au plus niveau 3 déjà dépensé.'],
+['Heaume de vigilance',10,'Heaume (syntonisation) : avantage à l’initiative, impossible d’être surpris sauf si incapable d’agir.'],
+['Armure à propulsion arcanique',14,'Armure (syntonisation) : +1,5 m de vitesse, remplace des membres perdus, gantelets en arme de mêlée de force (1d8).']
+];
+function classFeats(c,L,m,pb){
+  const sg2=n=>(n>=0?'+':'')+n,r=[];
+  const att=(c==='Guerrier')?(L>=20?4:L>=11?3:L>=5?2:0):(['Barbare','Moine','Paladin','Rôdeur'].indexOf(c)>=0&&L>=5?2:0);
+  if(att)r.push(['Attaques par action',String(att)]);
+  switch(c){
+  case 'Barbare':r.push(['Dégâts de rage',sg2(L>=16?4:L>=9?3:2)]);break;
+  case 'Barde':r.push(['Dé d’inspiration bardique','d'+(L>=15?12:L>=10?10:L>=5?8:6)]);break;
+  case 'Clerc':if(L>=5)r.push(['Destruction des morts-vivants (FP max)',L>=17?'4':L>=14?'3':L>=11?'2':L>=8?'1':'1/2']);if(L>=8)r.push(['Frappe divine / Incantation puissante',L>=14?'+2d8':'+1d8 (1/tour)']);break;
+  case 'Druide':if(L>=2)r.push(['Forme sauvage (FP max)',L>=8?'1':L>=4?'1/2':'1/4']);break;
+  case 'Guerrier':r.push(['Second souffle','1d10+'+L]);break;
+  case 'Magicien':r.push(['Récupération arcanique (niveaux d’emplacements)',String(Math.ceil(L/2))]);break;
+  case 'Occultiste':if(L>=2)r.push(['Invocations occultes',String(L>=18?8:L>=15?7:L>=12?6:L>=9?5:L>=7?4:L>=5?3:2)]);break;
+  case 'Moine':{
+    const die=L>=17?10:L>=11?8:L>=5?6:4,mm=Math.max(m.for,m.dex);
+    r.push(['Dé d’arts martiaux','d'+die]);
+    r.push(['Frappe à mains nues','touche '+sg2(mm+pb)+' · 1d'+die+sg2(mm)]);
+    r.push(['DD des techniques de ki (8 + maîtrise + Sag)',String(8+pb+m.sag)]);
+    if(L>=2)r.push(['Mouvement sans armure',L>=18?'+9 m':L>=14?'+7,5 m':L>=10?'+6 m':L>=6?'+4,5 m':'+3 m']);break;}
+  case 'Paladin':
+    r.push(['Imposition des mains (réserve de PV)',String(5*L)]);
+    r.push(['Châtiment divin','2d8 (niv. 1), +1d8 par niv. au-dessus, max 5d8']);
+    if(L>=6)r.push(['Aura de protection (jets de sauvegarde)',sg2(Math.max(1,m.cha))+(L>=18?' · rayon 9 m':' · rayon 3 m')]);break;
+  case 'Roublard':r.push(['Attaque sournoise',Math.ceil(L/2)+'d6']);break;
+  }
+  return r;
+}
+const LEG='armures légères',INT='armures intermédiaires',HEAV='armures lourdes';
+const CLS_PROF={
+'Barbare':[[LEG,INT,'boucliers'],['armes courantes','armes de guerre'],[]],
+'Barde':[[LEG],['armes courantes','arbalète de poing','épée longue','rapière','épée courte'],['trois instruments de musique au choix']],
+'Clerc':[[LEG,INT,'boucliers'],['armes courantes'],[]],
+'Druide':[[LEG+' et '+INT+' (non métalliques)','boucliers (non métalliques)'],['gourdin','dague','fléchette','javeline','masse d’armes','bâton','cimeterre','serpe','fronde','lance'],['kit d’herboriste']],
+'Ensorceleur':[[],['dague','fléchette','fronde','bâton','arbalète légère'],[]],
+'Guerrier':[[LEG,INT,HEAV,'boucliers'],['armes courantes','armes de guerre'],[]],
+'Magicien':[[],['dague','fléchette','fronde','bâton','arbalète légère'],[]],
+'Moine':[[],['armes courantes','épée courte'],['un outil d’artisan ou un instrument de musique au choix']],
+'Occultiste':[[LEG],['armes courantes'],[]],
+'Paladin':[[LEG,INT,HEAV,'boucliers'],['armes courantes','armes de guerre'],[]],
+'Rôdeur':[[LEG,INT,'boucliers'],['armes courantes','armes de guerre'],[]],
+'Roublard':[[LEG],['armes courantes','arbalète de poing','épée longue','rapière','épée courte'],['outils de voleur']],
+'Artificier':[[LEG,INT,'boucliers'],['armes courantes'],['outils de voleur','outils de bricoleur','un outil d’artisan au choix']]
+};
+function raceLangs(race){
+  const r=normR(race);if(!r)return [];
+  const t=[[/^demi-elfe/,['commun','elfique','une langue au choix']],[/^demi-orc/,['commun','orc']],[/^elfe/,['commun','elfique']],[/^nain/,['commun','nain']],[/^halfelin/,['commun','halfelin']],[/^humain/,['commun','une langue au choix']],[/^drak/,['commun','draconique']],[/^gnome/,['commun','gnome']],[/^tiefl/,['commun','infernal']]];
+  for(const x of t)if(x[0].test(r))return x[1];
+  return ['commun','(voir la description de ta race)'];
+}
+const SUBLV={'Clerc':1,'Ensorceleur':1,'Occultiste':1,'Druide':2,'Magicien':2,'Artificier':3,'Barbare':3,'Barde':3,'Guerrier':3,'Moine':3,'Paladin':3,'Rôdeur':3,'Roublard':3};
+const OPT_INV=[
+['Explosion déchirante',0,'Prérequis : tour de magie Décharge occulte. Ajoute ton mod. de Charisme aux dégâts de chaque rayon.'],
+['Armure d’ombres',0,'Lance Armure du mage sur toi à volonté, sans emplacement.'],
+['Pas ascendant',9,'Lance Lévitation sur toi à volonté, sans emplacement.'],
+['Langage des bêtes',0,'Lance Communication avec les animaux à volonté.'],
+['Influence séductrice',0,'Maîtrise de Persuasion et de Tromperie.'],
+['Murmures ensorcelants',7,'Une fois par repos long, lance Injonction avec un emplacement.'],
+['Livre des secrets anciens',0,'Prérequis : Pacte du tome. Rituels de n’importe quelle classe dans ton Livre des ombres.'],
+['Chaînes de Carcéri',15,'Prérequis : Pacte de la chaîne. Lance Immobilisation de monstre sur un céleste, fiélon ou élémentaire à volonté.'],
+['Vision du diable',0,'Tu vois normalement dans les ténèbres, même magiques, sur 36 m.'],
+['Mot terrifiant',7,'Une fois par repos long, lance Confusion avec un emplacement.'],
+['Vue occulte',0,'Lance Détection de la magie sur toi à volonté.'],
+['Lance occulte',0,'Prérequis : Décharge occulte. Portée de la Décharge occulte portée à 90 m.'],
+['Yeux du gardien des runes',0,'Tu lis toutes les écritures.'],
+['Vigueur fiélone',0,'Lance Feinte de vie sur toi à volonté au niveau 1.'],
+['Regard des deux esprits',0,'Perçois par les sens d’une créature consentante touchée (action).'],
+['Buveur de vie',12,'Prérequis : Pacte de la lame. Dégâts nécrotiques supplémentaires (mod. de Cha) avec l’arme de pacte, gain de PV.'],
+['Masque aux mille visages',0,'Lance Déguisement sur toi à volonté.'],
+['Maître des formes multiples',15,'Lance Changement de forme sur toi à volonté.'],
+['Sbires du chaos',9,'Une fois par repos long, lance Convocation d’élémentaire avec un emplacement.'],
+['Embourber l’esprit',5,'Une fois par repos long, lance Lenteur avec un emplacement.'],
+['Vision floue',0,'Lance Image silencieuse sur toi à volonté.'],
+['Un avec les ombres',5,'Dans une lumière faible ou les ténèbres, action pour devenir invisible jusqu’à bouger ou agir.'],
+['Saut d’un autre monde',9,'Lance Saut sur toi à volonté.'],
+['Explosion répulsive',0,'Prérequis : Décharge occulte. Repousse la cible de 3 m.'],
+['Sculpteur de chair',7,'Une fois par repos long, lance Métamorphose avec un emplacement.'],
+['Signe de mauvais augure',5,'Une fois par repos long, lance Malédiction avec un emplacement.'],
+['Voleur des cinq destins',0,'Une fois par repos long, lance Fléau avec un emplacement.'],
+['Lame assoiffée',5,'Prérequis : Pacte de la lame. Attaque supplémentaire avec l’arme de pacte quand tu fais l’action Attaquer.'],
+['Visions des royaumes lointains',15,'Lance Œil magique à volonté.'],
+['Voix du maître des chaînes',0,'Prérequis : Pacte de la chaîne. Perçois par les sens de ton familier et parle par lui.'],
+['Murmures de la tombe',9,'Lance Communication avec les morts à volonté.'],
+['Vue de sorcière',15,'Tu vois la vraie forme des métamorphes et des illusions sur 9 m.']
+];
+const OPT_PACTE=[
+['Pacte de la lame',0,'Invoque une arme de pacte (action) ; tu en es maître.'],
+['Pacte de la chaîne',0,'Lance Appel de familier ; familier spécial (diablotin, pseudodragon, quasit, lutin).'],
+['Pacte du tome',0,'Livre des ombres : 3 tours de magie de n’importe quelle classe.']
+];
+const OPT_META=[
+['Sort accéléré',0,'2 pts : un sort d’incantation 1 action devient action bonus.'],
+['Sort prudent',0,'1 pt : jusqu’à mod. de Cha créatures réussissent automatiquement leur sauvegarde.'],
+['Sort distant',0,'1 pt : portée doublée (ou 9 m pour le contact).'],
+['Sort étendu',0,'1 pt : durée doublée (maximum 24 h).'],
+['Sort intensifié',0,'3 pts : une cible a désavantage à sa première sauvegarde.'],
+['Sort jumeau',0,'Pts = niveau du sort : cible une seconde créature.'],
+['Sort subtil',0,'1 pt : sans composante verbale ni gestuelle.'],
+['Sort puissant',0,'1 pt : relance jusqu’à mod. de Cha dés de dégâts.'],
+['Sort chercheur',0,'2 pts : relance une attaque de sort ratée.'],
+['Sort transmué',0,'1 pt : change le type de dégâts (acide, froid, feu, foudre, poison, tonnerre).']
+];
+const OPT_STYLE=[
+['Tir à l’arc',1,'+2 aux attaques à distance.','GR'],
+['Défense',1,'+1 CA quand tu portes une armure.','GPR'],
+['Duel',1,'+2 aux dégâts avec une arme à une main (sans autre arme).','GPR'],
+['Combat à deux armes',1,'Ajoute le mod. de carac. aux dégâts de la seconde arme.','GR'],
+['Armes à deux mains',1,'Relance les 1 et 2 aux dés de dégâts (armes à deux mains).','GP'],
+['Protection',1,'Réaction : désavantage à l’attaque contre un allié proche (bouclier).','GP'],
+['Combat à l’aveugle',1,'Vision aveugle sur 3 m.','GPR'],
+['Interception',1,'Réaction : réduit les dégâts subis par un allié de 1d10 + bonus de maîtrise.','GPR'],
+['Combat avec armes de jet',1,'Dégaine en lançant ; +2 aux dégâts des armes de jet.','GR'],
+['Technique supérieure',1,'Une manœuvre du Maître de guerre et un dé d6.','G'],
+['Combat à mains nues',1,'Frappe à mains nues d6 (d8 des deux poings) ; 1d4 de dégâts à l’agrippé.','G'],
+['Guerrier druidique',1,'Deux tours de magie de druide.','R'],
+['Guerrier béni',1,'Deux tours de magie de clerc.','P']
+];
+const OPT_MANU=[
+['Frappe de commandement',0,'Un allié attaque en réaction ; ajoute le dé aux dégâts.'],
+['Attaque désarmante',0,'Dé aux dégâts ; la cible lâche un objet (sauvegarde de Force).'],
+['Frappe distrayante',0,'Dé aux dégâts ; avantage au prochain allié qui attaque la cible.'],
+['Jeu de jambes',0,'Dé à la CA pendant ton déplacement (bonus d’action).'],
+['Attaque feinte',0,'Action bonus : avantage et dé aux dégâts contre une créature.'],
+['Attaque provocante',0,'Dé aux dégâts ; la cible a désavantage contre autres que toi (Sag).'],
+['Attaque en fente',0,'Portée +1,5 m et dé aux dégâts.'],
+['Attaque de manœuvre',0,'Dé aux dégâts ; un allié se déplace sans provoquer.'],
+['Attaque menaçante',0,'Dé aux dégâts ; la cible est effrayée (Sag).'],
+['Parade',0,'Réaction : réduit les dégâts de dé + mod. de Dex.'],
+['Attaque de précision',0,'Ajoute le dé à un jet d’attaque.'],
+['Attaque repoussante',0,'Dé aux dégâts ; repousse de 4,5 m (Force).'],
+['Ralliement',0,'Un allié gagne des PV temporaires (dé + mod. de Cha).'],
+['Riposte',0,'Réaction : attaque après qu’une créature te rate.'],
+['Attaque balayante',0,'Frappe une seconde créature à portée.'],
+['Croc-en-jambe',0,'Dé aux dégâts ; la cible tombe à terre (Force).']
+];
+function optGroups(S){
+  const L=Math.max(1,Math.min(20,+S.niveau||1)),c=S.classe,g=[];
+  const code={Guerrier:'G',Paladin:'P','Rôdeur':'R'}[c];
+  if(c==='Occultiste'){
+    if(L>=2)g.push({key:'inv',label:'Invocations occultes',max:L>=18?8:L>=15?7:L>=12?6:L>=9?5:L>=7?4:L>=5?3:2,cat:OPT_INV});
+    if(L>=3)g.push({key:'pacte',label:'Faveur du pacte',max:1,cat:OPT_PACTE});
+  }
+  if(c==='Ensorceleur'&&L>=3)g.push({key:'meta',label:'Métamagie',max:L>=17?4:L>=10?3:2,cat:OPT_META});
+  if((c==='Guerrier'&&L>=1)||((c==='Paladin'||c==='Rôdeur')&&L>=2))g.push({key:'style',label:'Style de combat',max:1,cat:OPT_STYLE.filter(x=>x[3].indexOf(code)>=0)});
+  if(c==='Guerrier'&&S.sousClasse==='Maître de guerre'&&L>=3)g.push({key:'manu',label:'Manœuvres',max:L>=15?9:L>=10?7:L>=7?5:3,cat:OPT_MANU});
+  return g;
+}
+function abScore(S,a){
+  let sc=(+S.abilities[a]||0)+(+(S.abBonus&&S.abBonus[a])||0),add=0,set=0;
+  (S.gear||[]).forEach(g=>{if(g.on===false||g.ab!==a)return;const v=+g.abv||0;if(g.abm==='set')set=Math.max(set,v);else add+=v;});
+  sc=Math.max(sc+add,set);
+  return Math.min(30,sc);
+}
+function infKnown(L){return L>=14?10:L>=10?8:L>=6?6:L>=2?4:0;}
+function infActive(L){return L>=18?6:L>=14?5:L>=10?4:L>=6?3:L>=2?2:0;}
+function spellLimit(S,lvl){
+  if(S.spells&&S.spells.noLimit)return null;
+  const L=Math.max(1,Math.min(20,+S.niveau||1));
+  const max=(+lvl===0)?cantN(S.classe,L):(KNOWN[S.classe]?KNOWN[S.classe][L-1]:(S.classe==='Magicien'?6+2*(L-1):null));
+  if(max==null)return null;
+  const n=(S.spells.list||[]).filter(x=>(+x.lvl===0)===(+lvl===0)).length;
+  return {n,max,full:n>=max};
+}
+function cantN(c,L){
+  if(c==='Clerc'||c==='Magicien')return L>=10?5:L>=4?4:3;
+  if(c==='Barde'||c==='Druide'||c==='Occultiste')return L>=10?4:L>=4?3:2;
+  if(c==='Ensorceleur')return L>=10?6:L>=4?5:4;
+  if(c==='Artificier')return L>=14?4:L>=10?3:2;
+  return null;
+}
 const hasFeat=(S,n)=>(S.feats||[]).some(f=>normR(f.name)===normR(n));
 const RES_CAT=[
 {key:'rage',n:'Rage',grp:'Barbare',minL:1,f:L=>({max:L>=20?99:L>=17?6:L>=12?5:L>=6?4:L>=3?3:2,rest:'long'})},
@@ -853,11 +1115,11 @@ function newChar(){
     abBonus:{for:0,dex:0,con:0,int:0,sag:0,cha:0},
     saveProf:{for:false,dex:false,con:false,int:false,sag:false,cha:false},
     skills:{},skillSrc:{},feats:[],inspiration:false,initMisc:0,vitesse:'9 m',
-    ac:{mode:'sans',base:12,shield:false,misc:0},
+    ac:{mode:'auto',base:12,shield:false,misc:0},
     hp:{auto:true,mode:'moyenne',rolls:{},base:0,bonus:0,cur:null,temp:0},hd:{used:0},death:{s:0,f:0},
-    attacks:[],resources:[],
+    attacks:[],resources:[],infusions:[],companions:[],opts:[],
     spells:{type:'auto',abil:'auto',slotUsed:{},list:[]},
-    coins:{pc:0,pa:0,pe:0,po:0,pp:0},items:'',equipped:'',gear:[],photo:'',
+    coins:{pc:0,pa:0,pe:0,po:0,pp:0},items:'',equipped:'',gear:[],inv:[],photo:'',
     notes:{traits:'',ideaux:'',liens:'',defauts:'',aptitudes:'',maitrises:'',libre:'',scenario:''}};
 }
 function fill(d,o){
@@ -874,7 +1136,7 @@ function compute(S){
   const pb=profB(L);
   const m={};
   AB.forEach(a=>{
-    const sc=(+S.abilities[a]||0)+(+(S.abBonus&&S.abBonus[a])||0);
+    const sc=abScore(S,a);
     C['score.'+a]=String(sc);
     m[a]=mod(sc);
     C['mod.'+a]=sg(m[a]);
@@ -895,17 +1157,22 @@ function compute(S){
   if(hasFeat(S,'Alerte')){ini+=5;iparts.push('Alerte +5');}
   if(normR(S.race)===normR('Harengon')){ini+=pb;iparts.push('Harengon +'+pb);}
   C.init=sg(ini);C['init.detail']=iparts.join(' · ');
-  const ac=S.ac;let base=+ac.base||0,amode=ac.mode,gAC=0,gHP=0;const gnames=[];
+  const ac=S.ac;let gAC=0,gHP=0,gAtk=0,gDmg=0,armKind='',armVal=0,armName='';const others=[];
   (S.gear||[]).forEach(g=>{
     if(g.on===false)return;
-    const val=+g.ac||0;
+    const val=+g.ac||0,plus=+g.plus||0;
     if(g.kind==='legere'||g.kind==='inter'||g.kind==='lourde'){
-      if(!gnames.arm){gnames.arm=g.name||'Armure';amode=g.kind;base=val;gAC+=(+g.plus||0);}
-    }else gAC+=(g.kind==='bouclier'?val:val)+(+g.plus||0);
-    gHP+=(+g.hp||0);
-    if(g.name)gnames.push(g.name);
+      if(!armKind){armKind=g.kind;armVal=val;armName=g.name||'Armure';gAC+=plus;}
+    }else{gAC+=val+plus;if(g.name)others.push(g.name);}
+    gHP+=(+g.hp||0);gAtk+=(+g.atk||0);gDmg+=(+g.dmg||0);
   });
-  C['ac.detail']=(S.gear||[]).some(g=>g.on!==false&&(g.name||+g.ac||+g.hp))?'Équipement pris en compte : '+((gnames.arm?[gnames.arm]:[]).concat(gnames.filter(n=>n!==gnames.arm)).join(', ')||'objets sans nom')+(gHP?' · PV max '+sg(gHP):'')+'.':'';
+  let amode,base=0,how;
+  if(armKind){amode=armKind;base=armVal;how='Armure : '+armName+' ('+armVal+')';}
+  else if(['legere','inter','lourde','manuel'].indexOf(ac.mode)>=0){amode=ac.mode;base=+ac.base||0;how='Ancien réglage manuel ('+base+')';}
+  else if(S.classe==='Barbare'){amode='barbare';how='Sans armure (barbare) : 10 + Dex + Con';}
+  else if(S.classe==='Moine'){amode='moine';how='Sans armure (moine) : 10 + Dex + Sag';}
+  else{amode='sans';how='Sans armure : 10 + Dex';}
+  C['ac.detail']=how+(others.length?' · bonus : '+others.join(', '):'')+(gHP?' · PV max '+sg(gHP):'')+'.';
   let v;
   switch(amode){
     case 'sans':v=10+m.dex;break;
@@ -941,21 +1208,36 @@ function compute(S){
   const type=(!S.spells.type||S.spells.type==='auto')?((cl&&cl.type)||'aucun'):S.spells.type;
   const abil=(!S.spells.abil||S.spells.abil==='auto')?((cl&&cl.abil)||''):S.spells.abil;
   const sm=slots(type,L);
-  if(abil){C['sp.dc']=String(8+pb+m[abil]);C['sp.atk']=sg(pb+m[abil]);C['sp.abil']=ABN[abil];}
+  if(abil){C['sp.dc']=String(8+pb+m[abil]);C['sp.atk']=sg(pb+m[abil]+gAtk);C['sp.abil']=ABN[abil];}
   else{C['sp.dc']='—';C['sp.atk']='—';C['sp.abil']='—';}
   let pmax=null;
-  if(cl&&cl.prep&&(!S.spells.abil||S.spells.abil==='auto'))pmax=Math.max(1,m[cl.prep[0]]+Math.floor(L*cl.prep[1]));
+  if(cl&&cl.prep){const pa=(S.spells.abil&&S.spells.abil!=='auto'&&m[S.spells.abil]!=null)?S.spells.abil:cl.prep[0];pmax=Math.max(1,m[pa]+Math.floor(L*cl.prep[1]));}
   const pc=S.spells.list.filter(s=>s.prep&&+s.lvl>0).length;
   C['sp.prep']=pc+(pmax!=null?' / '+pmax:'');
+  const strSc=abScore(S,'for');
+  let load=0;
+  (S.inv||[]).forEach((it,i)=>{const t=(+it.qty||0)*(+it.wt||0);load+=t;C['inv.'+i+'.tot']=fmtKg(t);});
+  (S.gear||[]).forEach(g=>{load+=(+g.wt||0);});
+  load+=['pc','pa','pe','po','pp'].reduce((a,k)=>a+(+(S.coins&&S.coins[k])||0),0)*0.01;
+  const cap=strSc*7.5;
+  C['load.total']=fmtKg(load);C['load.cap']=fmtKg(cap);C['load.pct']=(cap>0?clamp(load/cap*100,0,100):100)+'%';
+  const cn=cantN(S.classe,L),kn=KNOWN[S.classe]?KNOWN[S.classe][L-1]:(S.classe==='Magicien'?6+2*(L-1):null);
+  classFeats(S.classe,L,m,pb).forEach((f,i)=>{C['cf.'+i]=f[1];});
+  optGroups(S).forEach(g=>{C['opt.'+g.key]=(S.opts||[]).filter(o=>o.grp===g.key).length+' / '+g.max;});
+  {const an=(S.gear||[]).filter(g=>g.att).length;C['att.n']=an+' / 3'+(an>3?' — trop !':'');}
+  (S.companions||[]).forEach((c,i)=>{C['comp.'+i+'.s']='CA '+(c.ac||'—')+' · PV '+(c.hp==null||c.hp===''?'—':c.hp)+' / '+(c.hpMax||'—');});
+  {const il=(S.infusions||[]);C['inf.known']=il.length+' / '+infKnown(L);C['inf.active']=il.filter(x=>x.on).length+' / '+infActive(L);}
+  C['sp.cant']=S.spells.list.filter(x=>+x.lvl===0).length+(cn!=null?' / '+cn:'');
+  C['sp.known']=S.spells.list.filter(x=>+x.lvl>0).length+(kn!=null?' / '+kn:'');
   S.attacks.forEach((a,i)=>{
     const ab=a.ab?m[a.ab]:0;
-    C['atk.'+i+'.hit']=sg(ab+(a.prof?pb:0)+(+a.misc||0));
-    const d=(a.addMod&&a.ab?m[a.ab]:0)+(+a.dmgMisc||0);
+    C['atk.'+i+'.hit']=sg(ab+(a.prof?pb:0)+(+a.misc||0)+gAtk);
+    const d=(a.addMod&&a.ab?m[a.ab]:0)+(+a.dmgMisc||0)+gDmg;
     C['atk.'+i+'.dmg']=(a.dice||'—')+(d?sg(d):'');
   });
   S.resources.forEach(r=>{if(r.auto){const a=resAuto(r.auto,L,m,pb);if(a){r.max=a.max;r.rest=a.rest;}}});
   S.resources.forEach((r,i)=>{C['res.'+i]=Math.max(0,(+r.max||0)-(+r.used||0))+' / '+(+r.max||0);});
-  return {C,m,pb,L,hd,hpmax,type,abil,slotsMax:sm,pmax,hpmode:mode};
+  return {C,m,pb,L,hd,hpmax,type,abil,slotsMax:sm,pmax,hpmode:mode,load:{total:load,cap,over:load>cap}};
 }
 function nextLevelInfo(S){
   const R=compute(S),L=R.L;
@@ -970,7 +1252,6 @@ function nextLevelInfo(S){
   if(S.classe==='Guerrier')asi.push(6,14);
   if(S.classe==='Roublard')asi.push(10);
   if(asi.indexOf(L2)>=0)items.push('Amélioration de caractéristiques : +2 points à répartir (maximum 20) ou 1 don');
-  const SUBLV={'Clerc':1,'Ensorceleur':1,'Occultiste':1,'Druide':2,'Magicien':2,'Artificier':3,'Barbare':3,'Barde':3,'Guerrier':3,'Moine':3,'Paladin':3,'Rôdeur':3,'Roublard':3};
   if(SUBLV[S.classe]===L2&&!S.sousClasse)items.push('Choix de ta sous-classe');
   if(['Barbare','Guerrier','Moine','Paladin','Rôdeur'].indexOf(S.classe)>=0){
     if(L2===5)items.push('Attaque supplémentaire : 2 attaques par action');
@@ -994,7 +1275,8 @@ function nextLevelInfo(S){
   RES_CAT.forEach(e=>{
     if(e.grp===S.classe&&e.minL===L2&&!S.resources.some(r=>r.auto===e.key))items.push('Nouvelle capacité : '+e.n);
   });
-  return {max:false,L,L2,items};
+  const bonusLvl=R.m.con+(hasFeat(S,'Robuste')?2:0)+(normR(S.race)===normR('Nain des collines')?1:0);
+  return {max:false,L,L2,items,isAsi:asi.indexOf(L2)>=0,needSub:SUBLV[S.classe]===L2&&!S.sousClasse,hd,avg,bonusLvl};
 }
 function restShort(S,R){
   S.resources.forEach(r=>{if(r.rest==='court')r.used=0;});
@@ -1013,6 +1295,21 @@ function applyDamage(S,n){
   S.hp.temp=t-a;n-=a;
   S.hp.cur=Math.max(0,(S.hp.cur==null?0:+S.hp.cur)-n);
 }
+const WEAPONS=[
+['Armes courantes au corps à corps',[
+['Bâton','1d6','contondant','Contact','Polyvalente (1d8)','for'],['Dague','1d4','perforant','Contact ou 6/18 m','Finesse, légère, lancer','dex'],['Gourdin','1d4','contondant','Contact','Légère','for'],['Hachette','1d6','tranchant','Contact ou 6/18 m','Légère, lancer','for'],['Javeline','1d6','perforant','Contact ou 9/36 m','Lancer','for'],['Lance','1d6','perforant','Contact ou 6/18 m','Lancer, polyvalente (1d8)','for'],['Marteau léger','1d4','contondant','Contact ou 6/18 m','Légère, lancer','for'],['Masse d’armes','1d6','contondant','Contact','','for'],['Massue','1d8','contondant','Contact','Deux mains','for'],['Serpe','1d4','tranchant','Contact','Légère','for']]],
+['Armes courantes à distance',[
+['Arbalète légère','1d8','perforant','24/96 m','Munitions, chargement, deux mains','dex'],['Arc court','1d6','perforant','24/96 m','Munitions, deux mains','dex'],['Fléchette','1d4','perforant','6/18 m','Finesse, lancer','dex'],['Fronde','1d4','contondant','9/36 m','Munitions','dex']]],
+['Armes de guerre au corps à corps',[
+['Cimeterre','1d6','tranchant','Contact','Finesse, légère','dex'],['Épée à deux mains','2d6','tranchant','Contact','Lourde, deux mains','for'],['Épée courte','1d6','perforant','Contact','Finesse, légère','dex'],['Épée longue','1d8','tranchant','Contact','Polyvalente (1d10)','for'],['Fléau d’armes','1d8','contondant','Contact','','for'],['Fouet','1d4','tranchant','Contact','Finesse, allonge','dex'],['Coutille','1d10','tranchant','Contact','Lourde, allonge, deux mains','for'],['Hache à deux mains','1d12','tranchant','Contact','Lourde, deux mains','for'],['Hache d’armes','1d8','tranchant','Contact','Polyvalente (1d10)','for'],['Hallebarde','1d10','tranchant','Contact','Lourde, allonge, deux mains','for'],['Lance d’arçon','1d12','perforant','Contact','Allonge, spéciale','for'],['Maillet','2d6','contondant','Contact','Lourde, deux mains','for'],['Marteau de guerre','1d8','contondant','Contact','Polyvalente (1d10)','for'],['Morgenstern','1d8','perforant','Contact','','for'],['Pic de guerre','1d8','perforant','Contact','','for'],['Pique','1d10','perforant','Contact','Lourde, allonge, deux mains','for'],['Rapière','1d8','perforant','Contact','Finesse','dex'],['Trident','1d6','perforant','Contact ou 6/18 m','Lancer, polyvalente (1d8)','for']]],
+['Armes de guerre à distance',[
+['Arbalète de poing','1d6','perforant','9/36 m','Munitions, légère, chargement','dex'],['Arbalète lourde','1d10','perforant','30/120 m','Munitions, lourde, chargement, deux mains','dex'],['Arc long','1d8','perforant','45/180 m','Munitions, lourde, deux mains','dex'],['Sarbacane','1','perforant','7,5/30 m','Munitions, chargement','dex']]],
+['Autres',[
+['Attaque à mains nues','1','contondant','Contact','Ajoute ton modificateur de Force','for'],['Morsure vampirique (dhampir)','1d4','perforant','Contact','Utilise la Constitution','con']]]
+];
+const INV_CAT=[['Armes','Bâton',2],['Armes','Dague',0.5],['Armes','Gourdin',1],['Armes','Hachette',1],['Armes','Javeline',1],['Armes','Lance',1.5],['Armes','Marteau léger',1],['Armes','Masse d’armes',2],['Armes','Massue',5],['Armes','Serpe',1],['Armes','Arbalète légère',2.5],['Armes','Arc court',1],['Armes','Fléchette',0.1],['Armes','Fronde',0],['Armes','Cimeterre',1.5],['Armes','Coutille',3],['Armes','Épée à deux mains',3],['Armes','Épée courte',1],['Armes','Épée longue',1.5],['Armes','Fléau d’armes',1],['Armes','Fouet',1.5],['Armes','Hache à deux mains',3.5],['Armes','Hache d’armes',2],['Armes','Hallebarde',3],['Armes','Lance d’arçon',3],['Armes','Maillet',5],['Armes','Marteau de guerre',1],['Armes','Morgenstern',2],['Armes','Pic de guerre',1],['Armes','Pique',9],['Armes','Rapière',1],['Armes','Trident',2],['Armes','Arbalète de poing',1.5],['Armes','Arbalète lourde',9],['Armes','Arc long',1],['Armes','Filet',1.5],['Armes','Sarbacane',0.5],['Munitions','Aiguilles de sarbacane (50)',0.5],['Munitions','Billes de fronde (20)',0.75],['Munitions','Carreaux d’arbalète (20)',0.75],['Munitions','Flèches (20)',0.5],['Matériel','Acide (fiole)',0.5],['Matériel','Antidote (fiole)',0],['Matériel','Balance de marchand',1.5],['Matériel','Bélier portable',17.5],['Matériel','Billes (sac de 1000)',1],['Matériel','Boîte d’allume-feu',0.5],['Matériel','Bougie',0],['Matériel','Boulier',1],['Matériel','Bouteille en verre',1],['Matériel','Cadenas',0.5],['Matériel','Carquois',0.5],['Matériel','Chaîne (3 m)',5],['Matériel','Chausse-trappes (sac de 20)',1],['Matériel','Chevalière',0],['Matériel','Cire à cacheter',0],['Matériel','Cloche',0],['Matériel','Coffre',12.5],['Matériel','Corde en chanvre (15 m)',5],['Matériel','Corde en soie (15 m)',2.5],['Matériel','Couverture',1.5],['Matériel','Craie (un morceau)',0],['Matériel','Cruche ou pichet',2],['Matériel','Eau bénite (flasque)',0.5],['Matériel','Échelle (3 m)',12.5],['Matériel','Encre (bouteille de 30 ml)',0],['Matériel','Étui à carreaux',0.5],['Matériel','Étui à cartes ou parchemins',0.5],['Matériel','Feu grégeois (flasque)',0.5],['Matériel','Fiole (10 cl)',0],['Matériel','Flasque ou chope (50 cl)',0.5],['Matériel','Gamelle',0.5],['Matériel','Gourde (pleine)',2.5],['Matériel','Grappin',2],['Matériel','Grimoire',1.5],['Matériel','Huile (flasque)',0.5],['Matériel','Kit d’escalade',6],['Matériel','Lampe',0.5],['Matériel','Lanterne à capote',1],['Matériel','Lanterne sourde',1],['Matériel','Livre',2.5],['Matériel','Longue-vue',0.5],['Matériel','Loupe',0],['Matériel','Marteau',1.5],['Matériel','Marteau de forgeron',5],['Matériel','Matériel de pêche',2],['Matériel','Menottes',3],['Matériel','Miroir en acier',0.25],['Matériel','Palan',2.5],['Matériel','Panier',1],['Matériel','Papier (une feuille)',0],['Matériel','Parchemin (une feuille)',0],['Matériel','Parfum (fiole)',0],['Matériel','Pelle',2.5],['Matériel','Perche (3 m)',3.5],['Matériel','Pied-de-biche',2.5],['Matériel','Piège à mâchoires',12.5],['Matériel','Pierre à aiguiser',0.5],['Matériel','Pioche de mineur',5],['Matériel','Piton',0.125],['Matériel','Plume d’écriture',0],['Matériel','Pointes en fer (10)',2.5],['Matériel','Poison (fiole)',0],['Matériel','Pot en fer',5],['Matériel','Potion de guérison',0.25],['Matériel','Rations (1 jour)',1],['Matériel','Robes',2],['Matériel','Sablier',0.5],['Matériel','Sac',0.25],['Matériel','Sac à dos',2.5],['Matériel','Sac de couchage',3.5],['Matériel','Sacoche',0.5],['Matériel','Sacoche à composantes',1],['Matériel','Savon',0],['Matériel','Seau',1],['Matériel','Sifflet',0],['Matériel','Tente',10],['Matériel','Tonneau',35],['Matériel','Torche',0.5],['Matériel','Trousse de soins',1.5],['Matériel','Vêtements communs',1.5],['Matériel','Vêtements de costume',2],['Matériel','Vêtements fins',3],['Matériel','Vêtements de voyage',2],['Focaliseurs','Baguette (focaliseur arcanique)',0.5],['Focaliseurs','Bâton (focaliseur arcanique)',2],['Focaliseurs','Boule de cristal',0.5],['Focaliseurs','Orbe',1.5],['Focaliseurs','Sceptre',1],['Focaliseurs','Baguette d’if (focaliseur druidique)',0.5],['Focaliseurs','Bâton (focaliseur druidique)',2],['Focaliseurs','Branche de gui',0],['Focaliseurs','Totem',0],['Focaliseurs','Amulette (symbole sacré)',0.5],['Focaliseurs','Emblème (symbole sacré)',0],['Focaliseurs','Reliquaire (symbole sacré)',1]];
+const fmtKg=x=>(Math.round(x*100)/100).toString().replace('.',',')+' kg';
+const WEAPON_FLAT=WEAPONS.reduce((a,g)=>a.concat(g[1]),[]);
 /*ENDCORE*/
 
 /* ---------- Données locales ---------- */
@@ -1050,6 +1347,7 @@ function refresh(){
   document.querySelectorAll('[data-c]').forEach(el=>{const v=R.C[el.dataset.c];if(v!==undefined)el.textContent=v;});
   document.querySelectorAll('[data-w]').forEach(el=>{el.style.width=R.C[el.dataset.w];});
   const av=$('#hAv');if(av){if(S.photo){av.style.backgroundImage='url('+S.photo+')';av.hidden=false;}else{av.hidden=true;av.style.backgroundImage='';}}
+  const lb=$('#loadBar');if(lb){lb.classList.toggle('over',R.load.over);const la=$('#loadAlert');if(la)la.hidden=!R.load.over;}
   const nl=$('#nextLvlBody');if(nl)nl.innerHTML=nextLvlHTML();
   $('#hName').textContent=S.name||'Nouveau personnage';
   $('#hSub').textContent=[S.race,S.classe?S.classe+' '+R.L:'Niveau '+R.L].filter(Boolean).join(' · ');
@@ -1139,7 +1437,7 @@ function vFiche(){
   const abs=AB.map(a=>`<div class="card ab"><div class="abn">${a.toUpperCase()}</div><div class="abfull">${ABN[a]}</div><div class="mod" data-c="mod.${a}"></div><div class="abin"><label class="f"><span>Base</span><input id="f-abilities.${a}" data-p="abilities.${a}" type="number" inputmode="numeric" min="1" max="30" value="${esc(S.abilities[a])}"></label><label class="f"><span>Bonus</span><input id="f-abBonus.${a}" data-p="abBonus.${a}" type="number" inputmode="numeric" value="${esc(S.abBonus[a])}"></label></div><small>Total <b data-c="score.${a}"></b></small><button class="row-tog" data-tog="saveProf.${a}" data-bool="1"><span class="dot" data-state="${S.saveProf[a]?1:0}"></span><span class="grow">Sauvegarde</span><b data-c="save.${a}"></b></button></div>`).join('');
   const sk=SKILLS.map(s=>`<button class="row-tog" data-tog="skills.${s[0]}"><span class="dot" data-state="${+S.skills[s[0]]||0}"></span><span class="grow">${s[1]} <small>${s[2].toUpperCase()}</small>${skTags(s[0])}</span><b data-c="skill.${s[0]}"></b></button>`).join('');
   return `<h2 class="sec">Identité</h2>
-  <div class="g2">${fld('Nom du personnage','name',{ph:'Nom'})}${fld('Joueur','joueur')}${pick('Race','race',raceGroups(),'raceLibre')}${sel('Classe','classe',classes)}${pick('Sous-classe','sousClasse',[{items:SUBCLASSES[S.classe]||[]}],'sousLibre')}${pick('Historique','historique',[{items:BACKGROUNDS}],'histLibre')}${sel('Alignement','alignement',al)}${fld('Niveau','niveau',{type:'number',attrs:'min="1" max="20"'})}${fld('Points d’expérience','xp',{type:'number'})}</div>
+  <div class="g2">${fld('Nom du personnage','name',{ph:'Nom'})}${fld('Joueur','joueur')}${pick('Race','race',raceGroups(),'raceLibre')}${sel('Classe','classe',classes)}${(SUBLV[S.classe]&&(+S.niveau||1)<SUBLV[S.classe]&&!S.sousClasse)?`<div class="f"><span>Sous-classe</span><b style="font-weight:500" class="hint">Au niveau ${SUBLV[S.classe]}</b></div>`:pick('Sous-classe','sousClasse',[{items:SUBCLASSES[S.classe]||[]}],'sousLibre')}${pick('Historique','historique',[{items:BACKGROUNDS}],'histLibre')}${sel('Alignement','alignement',al)}${fld('Niveau','niveau',{type:'number',attrs:'min="1" max="20"'})}${fld('Points d’expérience','xp',{type:'number'})}</div>
   <div class="card portrait" style="margin-top:10px"><div class="pic" ${S.photo?`style="background-image:url(${S.photo})"`:''}>${S.photo?'':'Pas de portrait'}</div><div style="flex:1;min-width:160px"><p class="hint" style="margin:0 0 8px">Portrait du personnage (une photo de ta galerie ou de l’appareil photo, recadrée au carré).</p><div class="row"><label class="btn">${S.photo?'Changer':'Choisir une photo'}<input id="photoIn" class="vh" type="file" accept="image/*"></label>${S.photo?'<button class="btn" data-act="photo-del">Retirer</button>':''}</div></div></div>
   <div id="raceInfo">${raceInfo()}${classInfo()}${bgInfo()}</div>
   <h2 class="sec">Caractéristiques</h2>
@@ -1155,22 +1453,72 @@ function vFiche(){
   <div class="card skills">${sk}</div>`;
 }
 
+function weaponOptions(){
+  let i=0;
+  return '<option value="">— Choisir une arme —</option>'+WEAPONS.map(g=>`<optgroup label="${esc(g[0])}">${g[1].map(w=>`<option value="${i++}">${esc(w[0])} (${esc(w[1])} ${esc(w[2])})</option>`).join('')}</optgroup>`).join('');
+}
 function resOptions(){
   const mine=RES_CAT.filter(e=>e.grp===S.classe),race=RES_CAT.filter(e=>e.grp==='Race'||e.grp==='Dons'),rest=RES_CAT.filter(e=>!mine.includes(e)&&!race.includes(e));
   const o=e=>`<option value="${e.key}">${esc(e.n)}</option>`;
   const g=(l,a)=>a.length?`<optgroup label="${esc(l)}">${a.map(o).join('')}</optgroup>`:'';
   return '<option value="">— Choisir une capacité —</option>'+g(S.classe?'Ma classe ('+S.classe+')':'',mine)+g('Race et dons',race)+g('Autres classes',rest);
 }
+function profHTML(){
+  const P=CLS_PROF[S.classe],lg=raceLangs(S.race);
+  if(!P&&!lg.length)return '';
+  const row=(l,a)=>`<p style="margin:0 0 8px"><b>${l}</b><br>${a.length?esc(a.join(', ')):'<span class="hint">Aucune</span>'}</p>`;
+  return `<h2 class="sec">Maîtrises (classe et race)</h2><div class="card">${P?row('Armures',P[0])+row('Armes',P[1])+row('Outils',P[2]):''}${lg.length?row('Langues',lg):''}<p class="hint" style="margin:0">Remplies selon ta classe et ta race ; ajoute celles de ton historique et de tes dons dans le champ ci-dessous.</p></div>`;
+}
+function compHTML(){
+  const L=S.companions||[];
+  const rows=L.map((c,i)=>{const k='companions.'+i+'.';return `<details class="spell" data-sp="${esc(c.id)}" ${openSp.has(c.id)?'open':''}><summary><span class="sname"><b>${esc(c.name||'Nouveau compagnon')}</b><small data-c="comp.${i}.s"></small></span></summary>
+  <div class="sbody">${fld('Nom',k+'name')}${fld('Type',k+'type',{ph:'Familier, bête, homoncule…'})}
+  <div class="g3">${fld('CA',k+'ac',{type:'number'})}${fld('PV actuels',k+'hp',{type:'number'})}${fld('PV max',k+'hpMax',{type:'number'})}${fld('Vitesse',k+'speed',{ph:'9 m'})}</div>
+  ${fld('Attaque',k+'atk',{ph:'Morsure +4, 1d6+2 perforant'})}${txt('Notes',k+'notes','Aptitudes, résistances…',3)}
+  <div class="row"><button class="btn bad" data-act="del" data-list="companions" data-i="${i}">Retirer ce compagnon</button></div></div></details>`;}).join('');
+  return `<h2 class="sec">Compagnons</h2><div class="card">${rows||'<p class="hint" style="margin:0 0 8px">Familier, animal, homoncule, serviteur…</p>'}<div class="row" style="margin-top:8px"><button class="btn" data-act="add-comp">Ajouter un compagnon</button></div></div>`;
+}
+function optsHTML(){
+  const G=optGroups(S);if(!G.length)return '';
+  const L=+S.niveau||1;
+  return G.map(g=>{
+    const mine=(S.opts||[]).map((o,i)=>[o,i]).filter(x=>x[0].grp===g.key);
+    const rows=mine.map(x=>`<details class="spell" data-sp="${esc(x[0].id)}" ${openSp.has(x[0].id)?'open':''}><summary><span class="sname"><b>${esc(x[0].name)}</b></span></summary><div class="sbody"><p style="margin:0">${esc(x[0].desc||'')}</p><div class="row" style="margin-top:8px"><button class="btn bad" data-act="del" data-list="opts" data-i="${x[1]}">Retirer</button></div></div></details>`).join('');
+    const opts='<option value="">— Choisir —</option>'+g.cat.map((c,i)=>c[1]<=L?`<option value="${i}">${esc(c[0])}${c[1]>1?' (niv. '+c[1]+')':''}</option>`:'').join('');
+    return `<h2 class="sec">${esc(g.label)}</h2><div class="card"><div class="row"><span class="grow">Choisis</span><b data-c="opt.${g.key}"></b></div>${rows||'<p class="hint" style="margin:8px 0 0">Aucun choix pour l’instant.</p>'}
+    <details id="opt-${g.key}" ${od('opt-'+g.key)} style="margin-top:10px"><summary>Ajouter</summary><label class="f" style="margin-top:10px"><span>${esc(g.label)}</span><select id="optPick-${g.key}">${opts}</select></label><div class="row" style="margin-top:10px"><button class="btn pri" data-act="add-opt" data-grp="${g.key}">Ajouter</button></div>${g.key==='manu'?'<p class="hint" style="margin:8px 0 0">DD des manœuvres : '+(8+compute(S).pb+Math.max(compute(S).m.for,compute(S).m.dex))+' (8 + maîtrise + For ou Dex).</p>':''}<p class="hint" style="margin:8px 0 0">Descriptions abrégées : vérifie le texte exact dans ton livre.</p></details></div>`;
+  }).join('');
+}
+function cfHTML(){
+  const R=compute(S),f=classFeats(S.classe,R.L,R.m,R.pb);
+  if(!f.length)return '';
+  return `<h2 class="sec">Aptitudes de classe</h2><div class="card">${f.map((x,i)=>`<div class="row"><span class="grow">${esc(x[0])}</span><b data-c="cf.${i}"></b></div>`).join('')}<p class="hint" style="margin:8px 0 0">Valeurs chiffrées calculées ; le détail des aptitudes est dans ton livre.</p></div>`;
+}
+function concDD(n){return Math.max(10,Math.floor((+n||0)/2));}
+function concHTML(){
+  const c=S.conc;
+  const cs=(S.spells.list||[]).filter(x=>/^Concentration/.test(x.dur||''));
+  const body=c?`<div class="row"><div class="grow"><b>${esc(c.name)}</b><br><small class="hint">${esc(c.dur||'Durée à vérifier')}</small></div><button class="btn bad" data-act="conc-stop">Arrêter</button></div>
+    <div class="g2" style="margin-top:10px;align-items:end"><label class="f"><span>Dégâts subis</span><input id="concDmg" type="number" inputmode="numeric" min="0" placeholder="0"></label><div class="f"><span>Jet de Constitution</span><b>DD <span id="concDD">10</span> · <span data-c="save.con"></span></b></div></div>
+    <p class="hint" style="margin:8px 0 0">À chaque dégât : jet de Con, DD 10 ou la moitié des dégâts (le plus haut). Être incapable d’agir ou mourir fait aussi perdre la concentration, et un nouveau sort de concentration met fin au précédent.</p>`
+  :`<p class="hint" style="margin:0 0 8px">Aucun sort maintenu.</p><label class="f"><span>Sort à maintenir</span><select id="concPick"><option value="">— Choisir —</option>${cs.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}<option value="_autre">Autre (saisir un nom)</option></select></label><div class="row" style="margin-top:10px"><button class="btn pri" data-act="conc-start">Se concentrer</button></div>`;
+  return `<h2 class="sec">Concentration</h2><div class="card">${body}</div>`;
+}
 function vCombat(){
   const R=compute(S);
   const modes=[['sans','Sans armure (10 + Dex)'],['barbare','Défense sans armure du barbare (10 + Dex + Con)'],['moine','Défense sans armure du moine (10 + Dex + Sag)'],['legere','Armure légère (valeur + Dex)'],['inter','Armure intermédiaire (valeur + Dex, max +2)'],['lourde','Armure lourde (valeur seule)'],['manuel','Valeur manuelle']];
   const abOpts=[['','Aucune']].concat(AB.map(a=>[a,a.toUpperCase()]));
   const death=k=>[1,2,3].map(n=>`<button class="pip ${k==='s'?'ok':'fail'}" data-act="death" data-k="${k}" data-n="${n}" data-avail="${S.death[k]>=n?1:0}" aria-label="${k==='s'?'Réussite':'Échec'} ${n}"></button>`).join('');
-  const atks=S.attacks.map((a,i)=>`<div class="item">
-    <div class="srow">${fld('Nom','attacks.'+i+'.name',{ph:'Épée longue',cls:'grow'})}${del('attacks',i,'Supprimer l’attaque')}</div>
+  const atks=S.attacks.map((a,i)=>{const id=a.id||'atk'+i;return `<details class="spell" data-sp="${esc(id)}" ${openSp.has(id)?'open':''}><summary><span class="sname"><b>${esc(a.name||'Nouvelle attaque')}</b><small>Touche <span data-c="atk.${i}.hit"></span> · <span data-c="atk.${i}.dmg"></span> ${esc(a.type||'')}${a.range?' · '+esc(a.range):''}${a.act==='bonus'?' · <b>Action bonus</b>':a.act==='reaction'?' · <b>Réaction</b>':''}</small></span></summary>
+  <div class="sbody">
+    <div class="srow">${fld('Nom','attacks.'+i+'.name',{ph:'Épée longue',cls:'grow'})}</div>
     <div class="g3">${sel('Carac.','attacks.'+i+'.ab',abOpts)}${fld('Dégâts','attacks.'+i+'.dice',{ph:'1d8'})}${fld('Type','attacks.'+i+'.type',{ph:'tranchant'})}${fld('Portée','attacks.'+i+'.range',{ph:'Contact, ou 24/96 m'})}</div>
+    ${fld('Propriétés','attacks.'+i+'.props',{ph:'Finesse, légère, polyvalente (1d8)…'})}
+    ${sel('Utilise','attacks.'+i+'.act',[['','Une action'],['bonus','Une action bonus'],['reaction','Une réaction']],{re:1})}
     <div class="g3">${chk('Maîtrise','attacks.'+i+'.prof')}${chk('Mod. aux dégâts','attacks.'+i+'.addMod')}${fld('Bonus attaque','attacks.'+i+'.misc',{type:'number'})}${fld('Bonus dégâts','attacks.'+i+'.dmgMisc',{type:'number'})}</div>
-    <div class="res">Touche <b data-c="atk.${i}.hit"></b> · Dégâts <b data-c="atk.${i}.dmg"></b> ${esc(a.type||'')}${a.range?' · Portée '+esc(a.range):''}</div></div>`).join('');
+    ${a.props?'<p class="hint" style="margin:6px 0 0">'+esc(a.props)+'</p>':''}
+    <div class="row"><button class="btn bad" data-act="del" data-list="attacks" data-i="${i}">Supprimer l’attaque</button></div>
+  </div></details>`;}).join('');
   const ress=S.resources.map((r,i)=>`<div class="item">
     <div class="srow">${fld('Nom','resources.'+i+'.name',{ph:'Rage, Ki, Inspiration bardique…',cls:'grow'})}${del('resources',i,'Supprimer la ressource')}</div>
     ${r.auto?`<div class="g3"><div class="f"><span>Maximum</span><b>${esc(r.max)} <small>calculé</small></b></div><div class="f"><span>Se récupère</span><b>${r.rest==='court'?'Repos court ou long':r.rest==='none'?'Jamais':'Repos long'}</b></div><button class="btn" data-act="res-manual" data-i="${i}">Modifier à la main</button></div>`:`<div class="g3">${fld('Maximum','resources.'+i+'.max',{type:'number',attrs:'min="0"'})}${sel('Se récupère','resources.'+i+'.rest',[['long','Repos long'],['court','Repos court ou long'],['none','Jamais (manuel)']])}</div>`}
@@ -1180,7 +1528,8 @@ function vCombat(){
     <div class="card stat"><span>Initiative</span><b data-c="init"></b></div>
     <div class="card stat"><span>Vitesse</span><input id="f-vitesse" data-p="vitesse" value="${esc(S.vitesse)}" aria-label="Vitesse"></div>
   </div>
-  <details class="card"><summary>Calcul de la classe d’armure</summary><p class="hint" style="margin:10px 0 0" data-c="ac.detail"></p><div class="g2">${sel('Armure','ac.mode',modes)}${fld('Valeur de l’armure','ac.base',{type:'number'})}${chk('Bouclier (+2)','ac.shield')}${fld('Autres bonus','ac.misc',{type:'number'})}</div></details>
+  <p class="hint" style="margin:8px 2px 0"><b>CA</b> : <span data-c="ac.detail"></span> Armure, bouclier et objets se règlent dans l’onglet Sac.</p>
+  ${S.ac&&(['legere','inter','lourde','manuel'].indexOf(S.ac.mode)>=0||S.ac.shield||+S.ac.misc)?`<div class="card" style="margin-top:10px"><p class="hint" style="margin:0 0 8px">Cette fiche garde un ancien réglage de CA (armure, bouclier ou bonus saisis à la main). Reprends-les dans le Sac, puis efface l’ancien réglage.</p><button class="btn" data-act="ac-reset">Effacer l’ancien réglage</button></div>`:''}
   <details class="card" style="margin-top:10px"><summary>Calcul de l’initiative</summary><p style="margin:10px 0"><b data-c="init"></b> = <span data-c="init.detail"></span></p><div class="g2">${fld('Autres bonus d’initiative','initMisc',{type:'number'})}</div><p class="hint" style="margin:10px 0 0">Le modificateur de Dextérité suit ta fiche. Le don Alerte (+5) et la race Harengon (bonus de maîtrise) s’ajoutent tout seuls.</p></details>
   <h2 class="sec">Points de vie</h2>
   <div class="card">
@@ -1196,10 +1545,11 @@ function vCombat(){
     <div class="row"><div class="grow"><b data-c="hdleft"></b> <small>dés <span data-c="hdtype"></span> restants</small></div><button class="btn" data-act="hd">Dépenser un dé</button></div>
     <div class="row" style="margin-top:12px"><button class="btn grow" data-act="short">Repos court</button><button class="btn pri grow" data-act="long">Repos long</button></div>
   </div>
+  ${cfHTML()}${optsHTML()}${concHTML()}${compHTML()}
   <h2 class="sec">Jets contre la mort</h2>
   <div class="card"><div class="row"><span class="grow">Réussites</span><div class="pips">${death('s')}</div></div><div class="row" style="margin-top:8px"><span class="grow">Échecs</span><div class="pips">${death('f')}</div></div></div>
   <h2 class="sec">Attaques</h2>
-  <div class="card">${atks||'<p class="hint" style="margin:0">Aucune attaque. Les bonus suivent tes caractéristiques et ton niveau.</p>'}<button class="btn" style="margin-top:12px" data-act="add-atk">Ajouter une attaque</button></div>
+  <div class="card">${atks||'<p class="hint" style="margin:0">Aucune attaque. Les bonus suivent tes caractéristiques et ton niveau.</p>'}<label class="f" style="margin-top:12px"><span>Ajouter une arme du Manuel des joueurs</span><select id="wpPick">${weaponOptions()}</select></label><div class="row" style="margin-top:10px"><button class="btn pri" data-act="add-weapon">Ajouter l’arme</button><button class="btn" data-act="add-atk">Arme ou attaque personnalisée</button></div><p class="hint" style="margin:10px 0 0">Les armes d’une liste sont modifiables : bonus magique dans « Bonus attaque » et « Bonus dégâts ». Le choix de la caractéristique est présélectionné (Dextérité pour finesse et distance) : change-le si besoin.</p></div>
   <h2 class="sec">Ressources</h2>
   <div class="card">${ress||'<p class="hint" style="margin:0">Rage, points de ki, utilisations de capacités… Les repos les remettent à zéro.</p>'}
     <label class="f" style="margin-top:12px"><span>Ajouter depuis la liste (maximum calculé selon ton niveau)</span><select id="resPick">${resOptions()}</select></label>
@@ -1220,9 +1570,15 @@ function pickList(){
     return (!code||code==='all'||x.cls.includes(code))&&(spF.lvl==='all'||x.lvl===+spF.lvl)&&(!q||normR(x.name+' '+x.vo).includes(q));
   });
 }
+const PREP_ALL=['Clerc','Druide','Paladin','Artificier'];
+function vspellItem(c,idx){
+  const meta=[c.school,c.cast,c.range,c.dmg].filter(Boolean).join(' · ');
+  return `<details class="spell" data-sp="v${idx}" ${openSp.has('v'+idx)?'open':''}><summary><button class="dotbtn" data-act="prep-cat" data-k="${idx}" aria-label="Préparer" title="Préparer"><span class="dot" data-state="0"></span></button><span class="sname"><b>${esc(c.name)}</b><small>${esc(meta)}</small></span></summary><div class="sbody"><p class="hint" style="margin:0">${esc(c.dur||'')}${c.comp?' · '+esc(c.comp):''}</p><p style="margin:6px 0 0">${esc(c.desc||'')}</p></div></details>`;
+}
+function maxSpLvl(){if(S.spells&&S.spells.noLimit)return 9;const sm=compute(S).slotsMax;let m=0;sm.forEach((x,j)=>{if(x)m=j+1;});return m;}
 function fillPick(){
   const el=$('#spPick');if(!el)return;
-  const L=pickList(),showLvl=spF.lvl==='all';
+  const mx=maxSpLvl(),L=pickList().filter(a=>+a[0].lvl<=mx),showLvl=spF.lvl==='all';
   el.innerHTML=`<option value="">— Choisir un sort (${L.length}) —</option>`+L.map(a=>`<option value="${a[1]}">${esc(a[0].name)}${showLvl?' (niv. '+a[0].lvl+')':''}</option>`).join('');
 }
 function showPreview(){
@@ -1243,6 +1599,16 @@ function spellItem(s,i){
     <div class="row"><button class="btn bad" data-act="del" data-list="spells.list" data-i="${i}">Retirer ce sort</button></div>
   </div></details>`;
 }
+function infHTML(){
+  if(S.classe!=='Artificier'||(+S.niveau||1)<2)return '';
+  const L=+S.niveau||1,list=S.infusions||[];
+  const rows=list.map((f,i)=>{const k='infusions.'+i+'.';return `<details class="spell" data-sp="${esc(f.id)}" ${openSp.has(f.id)?'open':''}><summary><button class="dotbtn" data-act="inf-on" data-i="${i}" aria-label="Active" title="Active"><span class="dot" data-state="${f.on?1:0}"></span></button><span class="sname"><b>${esc(f.name||'Infusion')}</b><small>${f.item?esc(f.item):'Objet à préciser'}</small></span></summary>
+  <div class="sbody">${fld('Nom',k+'name')}${fld('Objet infusé',k+'item',{ph:'Ex. épée longue de Kael'})}${txt('Effet',k+'desc','Effet de l’infusion…',4)}<div class="row"><button class="btn bad" data-act="del" data-list="infusions" data-i="${i}">Retirer cette infusion</button></div></div></details>`;}).join('');
+  const opts='<option value="">— Choisir une infusion —</option>'+INF_CAT.map((f,i)=>f[1]<=L?`<option value="${i}">${esc(f[0])}${f[1]>2?' (niv. '+f[1]+')':''}</option>`:'').join('');
+  return `<h2 class="sec">Infusions</h2><div class="card"><div class="row"><span class="grow">Infusions connues</span><b data-c="inf.known"></b></div><div class="row"><span class="grow">Infusions actives (objets infusés)</span><b data-c="inf.active"></b></div>
+  ${rows||'<p class="hint" style="margin:8px 0 0">Aucune infusion. Touche le rond d’une infusion pour la marquer active.</p>'}
+  <details id="infAdd" ${od('infAdd')} style="margin-top:10px"><summary>Ajouter une infusion</summary><label class="f" style="margin-top:10px"><span>Infusion (selon ton niveau)</span><select id="infPick">${opts}</select></label><div class="row" style="margin-top:10px"><button class="btn pri" data-act="add-inf">Ajouter</button><button class="btn" data-act="add-inf-custom">Personnalisée</button></div><p class="hint" style="margin:8px 0 0">Descriptions abrégées : relis le texte exact dans Tasha.</p></details></div>`;
+}
 function vSorts(){
   const R=compute(S);
   const abil=[['auto','Selon la classe']].concat(AB.map(a=>[a,ABN[a]]));
@@ -1258,22 +1624,25 @@ function vSorts(){
   let list='';
   for(let l=0;l<=9;l++){
     const items=S.spells.list.map((s,i)=>[s,i]).filter(x=>+x[0].lvl===l);
-    if(!items.length)continue;
-    list+=`<div class="lvl">${l===0?'Tours de magie':'Niveau '+l}</div>`+items.map(x=>spellItem(x[0],x[1])).join('');
+    const code=CLS_CODE[S.classe],mxl=maxSpLvl();
+    const virt=(PREP_ALL.indexOf(S.classe)>=0&&l>0&&l<=mxl)?SPELLS.map((c,i)=>[c,i]).filter(a=>a[0].lvl===l&&a[0].cls.includes(code)&&!S.spells.list.some(x=>x.name===a[0].name)):[];
+    if(!items.length&&!virt.length)continue;
+    list+=`<div class="lvl">${l===0?'Tours de magie':'Niveau '+l}</div>`+items.map(x=>spellItem(x[0],x[1])).join('')+virt.map(a=>vspellItem(a[0],a[1])).join('');
   }
-  return `<h2 class="sec">Incantation</h2>
+  return `${infHTML()}<h2 class="sec">Incantation</h2>
   <div class="stats3">
     <div class="card stat"><span>Carac.</span><b style="font-size:17px;line-height:1.6" data-c="sp.abil"></b></div>
     <div class="card stat"><span>DD des sorts</span><b data-c="sp.dc"></b></div>
     <div class="card stat"><span>Bonus d’attaque</span><b data-c="sp.atk"></b></div>
   </div>
-  <div class="card" style="margin-top:10px"><div class="row"><span class="grow">Sorts préparés (hors tours de magie)</span><b data-c="sp.prep"></b></div></div>
+  <div class="card" style="margin-top:10px"><div class="row"><span class="grow">Tours de magie</span><b data-c="sp.cant"></b></div>${(KNOWN[S.classe]||S.classe==='Magicien')?'<div class="row"><span class="grow">'+(S.classe==='Magicien'?'Sorts du grimoire':'Sorts connus')+'</span><b data-c="sp.known"></b></div>':'<div class="row"><span class="grow">Sorts préparés (hors tours de magie)</span><b data-c="sp.prep"></b></div>'}<div style="margin-top:8px">${chk('Ne pas limiter l’ajout de sorts (règle maison, don…)','spells.noLimit')}</div></div>
   <details class="card"><summary>Réglages d’incantation</summary><div class="g2">${sel('Type de lanceur','spells.type',TYPES,{re:1})}${sel('Caractéristique d’incantation','spells.abil',abil)}</div><p class="hint">Les emplacements suivent ton niveau et ce type. Pour un chevalier occulte ou un escroc arcanique, choisis tiers-lanceur et la caractéristique voulue.</p></details>
   <h2 class="sec">Emplacements de sorts</h2>
   <div class="card">${slotRows||'<p class="hint" style="margin:0">Pas d’emplacement à ton niveau avec ce type de lanceur.</p>'}<p class="hint" style="margin:8px 0 0">Touche un rond plein pour dépenser un emplacement, un rond vide pour le récupérer.</p></div>
   <h2 class="sec">Mes sorts</h2>
-  <div class="card">${list||'<p class="hint" style="margin:0">Aucun sort pour l’instant. Ajoute-les depuis « Ajouter un sort » ci-dessous.</p>'}${list?'<p class="hint" style="margin:8px 0 0">Touche un sort pour voir son détail. Le rond sert à marquer un sort préparé.</p>':''}</div>
+  <div class="card">${list||'<p class="hint" style="margin:0">Aucun sort pour l’instant. Ajoute-les depuis « Ajouter un sort » ci-dessous.</p>'}${list?'<p class="hint" style="margin:8px 0 0">Touche un sort pour voir son détail. Le rond sert à marquer un sort préparé.'+(PREP_ALL.indexOf(S.classe)>=0?' Ta classe a accès à tous les sorts de sa liste : coche ceux que tu prépares.':'')+'</p>':''}</div>
   <details class="card" id="spCat" style="margin-top:14px" ${od('spCat')}><summary>Ajouter un sort</summary>
+    <p class="hint" style="margin:10px 0 0"><b>Limites à ton niveau</b> : tours de magie <b data-c="sp.cant"></b>${(KNOWN[S.classe]||S.classe==='Magicien')?' · '+(S.classe==='Magicien'?'grimoire':'sorts connus')+' <b data-c="sp.known"></b>':''}${compute(S).pmax!=null?' · sorts préparés <b data-c="sp.prep"></b>':''} · sorts jusqu’au niveau ${maxSpLvl()||'—'}${S.spells.noLimit?' (limites désactivées)':''}</p>
     <div class="g2" style="margin-top:12px"><label class="f"><span>Liste de sorts</span><select id="spCls">${clsOpts}</select></label><label class="f"><span>Niveau</span><select id="spLvl">${lvOpts}</select></label></div>
     <label class="f" style="margin-top:10px"><span>Rechercher (français ou anglais)</span><input id="spQ" type="search" value="${esc(spF.q)}" placeholder="Boule de feu, fireball…" autocomplete="off"></label>
     <label class="f" style="margin-top:10px"><span>Sort</span><select id="spPick"></select></label>
@@ -1283,30 +1652,50 @@ function vSorts(){
   </details>`;
 }
 
-const GEAR_CAT=[['Armure matelassée','legere',11],['Armure de cuir','legere',11],['Armure de cuir clouté','legere',12],['Armure de peau','inter',12],['Chemise de mailles','inter',13],['Armure d’écailles','inter',14],['Cuirasse','inter',14],['Demi-plate','inter',15],['Broigne','lourde',14],['Cotte de mailles','lourde',16],['Clibanion','lourde',17],['Harnois','lourde',18],['Bouclier','bouclier',2]];
+const GEAR_CAT=[['Armure matelassée','legere',11,4],['Armure de cuir','legere',11,5],['Armure de cuir clouté','legere',12,6.5],['Armure de peau','inter',12,6],['Chemise de mailles','inter',13,10],['Armure d’écailles','inter',14,22.5],['Cuirasse','inter',14,10],['Demi-plate','inter',15,20],['Broigne','lourde',14,20],['Cotte de mailles','lourde',16,27.5],['Clibanion','lourde',17,30],['Harnois','lourde',18,32.5],['Bouclier','bouclier',2,3],['Armure du mage ou Résilience draconique (13 + Dex)','legere',13,0],['Style de combat Défense (+1 CA)','objet',1,0],['Anneau ou cape de protection (+1 CA)','objet',1,0]];
 const KINDS=[['legere','Armure légère'],['inter','Armure intermédiaire'],['lourde','Armure lourde'],['bouclier','Bouclier'],['objet','Objet (bonus libre)']];
-function gearOptions(){return '<option value="">— Choisir —</option>'+GEAR_CAT.map((g,i)=>`<option value="${i}">${esc(g[0])} (${g[1]==='bouclier'?'+2':'CA '+g[2]})</option>`).join('');}
+function gearOptions(){return '<option value="">— Choisir —</option>'+GEAR_CAT.map((g,i)=>`<option value="${i}">${esc(g[0])} (${g[1]==='bouclier'||g[1]==='objet'?'+'+g[2]:'CA '+g[2]})</option>`).join('');}
+function invOptions(){
+  const g={};INV_CAT.forEach((e,i)=>{(g[e[0]]=g[e[0]]||[]).push([i,e]);});
+  return '<option value="">— Choisir un objet —</option>'+Object.keys(g).map(k=>`<optgroup label="${esc(k)}">${g[k].map(x=>`<option value="${x[0]}">${esc(x[1][1])} (${fmtKg(x[1][2])})</option>`).join('')}</optgroup>`).join('');
+}
+function invHTML(){
+  const L=S.inv||[];
+  if(!L.length)return '<p class="hint" style="margin:0">Aucun objet pesé. Ajoute-en depuis le catalogue ou à la main.</p>';
+  return L.map((it,i)=>{const k='inv.'+i+'.';return `<div class="item"><div class="srow">${fld('Objet',k+'name',{cls:'grow'})}${del('inv',i,'Retirer cet objet')}</div>
+    <div class="g3">${fld('Quantité',k+'qty',{type:'number',attrs:'min="0"'})}<label class="f"><span>Poids unitaire (kg)</span><input id="f-${k}wt" data-p="${k}wt" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(it.wt||0)}"></label><div class="f"><span>Total</span><b data-c="inv.${i}.tot"></b></div></div></div>`;}).join('');
+}
 function gearHTML(){
   const L=S.gear||[];
   if(!L.length)return '<p class="hint" style="margin:0">Aucun équipement lié à ta fiche.</p>';
   return L.map((g,i)=>{
     const k='gear.'+i+'.',arm=g.kind==='legere'||g.kind==='inter'||g.kind==='lourde';
     return `<div class="item"><div class="srow">${fld('Nom',k+'name',{ph:'Cotte de mailles +1',cls:'grow'})}${del('gear',i,'Retirer cet équipement')}</div>
-    <div class="g3">${sel('Type',k+'kind',KINDS,{re:1})}${fld(arm?'CA de l’armure':'Bonus de CA',k+'ac',{type:'number'})}${fld(arm?'Bonus magique':'Bonus de CA en plus',k+'plus',{type:'number'})}${fld('Bonus de PV max',k+'hp',{type:'number'})}</div>
-    ${chk('Porté (pris en compte sur la fiche)',k+'on')}</div>`;}).join('');
+    <div class="g3">${sel('Type',k+'kind',KINDS,{re:1})}${fld(arm?'CA de l’armure':'Bonus de CA',k+'ac',{type:'number'})}${fld(arm?'Bonus magique':'Bonus de CA en plus',k+'plus',{type:'number'})}${fld('Bonus de PV max',k+'hp',{type:'number'})}<label class="f"><span>Poids (kg)</span><input id="f-${k}wt" data-p="${k}wt" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(g.wt||0)}"></label></div>
+    <div class="g3">${sel('Caractéristique modifiée',k+'ab',[['','Aucune']].concat(AB.map(a=>[a,ABN[a]])),{re:1})}${sel('Effet',k+'abm',[['plus','Ajoute'],['set','Fixe à (si plus haut)']])}${fld('Valeur',k+'abv',{type:'number'})}</div>
+    <div class="g2">${fld('Bonus aux attaques',k+'atk',{type:'number'})}${fld('Bonus aux dégâts',k+'dmg',{type:'number'})}</div>
+    <div class="g2">${chk('Porté (pris en compte sur la fiche)',k+'on')}${chk('Syntonisé',k+'att')}</div></div>`;}).join('');
 }
 function vSac(){
   const coins=[['pc','PC','cuivre'],['pa','PA','argent'],['pe','PE','électrum'],['po','PO','or'],['pp','PP','platine']];
   return `<h2 class="sec">Monnaies</h2>
   <div class="card"><div class="coins">${coins.map(c=>`<label class="f"><span>${c[1]} <small>${c[2]}</small></span><input id="f-coins.${c[0]}" data-p="coins.${c[0]}" type="number" inputmode="numeric" value="${esc(S.coins[c[0]])}"></label>`).join('')}</div></div>
+  <h2 class="sec">Poids transporté</h2>
+  <div class="card"><div class="row"><span class="grow">Charge</span><b><span data-c="load.total"></span> / <span data-c="load.cap"></span></b></div>
+    <div class="bar" id="loadBar"><i data-w="load.pct"></i></div>
+    <p class="hint" id="loadAlert" style="margin:0;color:var(--bad)" hidden>Tu dépasses ta capacité de portage normale. Rien ne t’en empêche : c’est une alerte, pas un blocage.</p>
+    <p class="hint" style="margin:8px 0 0">Capacité = Force × 15 livres, soit Force × 7,5 kg. Armure, équipé, objets pesés et pièces (50 pièces = 0,5 kg) sont comptés.</p></div>
   <h2 class="sec">Équipé</h2>
   <p class="hint">L’armure, le bouclier et les objets magiques ci-dessous modifient ta classe d’armure et tes PV max sur la fiche, tant que « Porté » est coché.</p>
-  <div class="card">${gearHTML()}
+  <div class="card"><div class="row" style="margin-bottom:8px"><span class="grow">Objets syntonisés (max. 3)</span><b data-c="att.n"></b></div>${gearHTML()}
     <label class="f" style="margin-top:12px"><span>Ajouter un équipement courant</span><select id="gearPick">${gearOptions()}</select></label>
     <div class="row" style="margin-top:10px"><button class="btn pri" data-act="add-gear-cat">Ajouter</button><button class="btn" data-act="add-gear">Objet libre</button></div></div>
   <label class="f" style="margin-top:14px"><span class="hint" style="margin:0">Autres objets portés (notes libres) : armes, bijoux…</span><textarea id="f-equipped" data-p="equipped" rows="6" placeholder="Épée longue — 1d8 tranchant&#10;Cotte de mailles — CA 16&#10;Anneau de protection (harmonisé)">${esc(S.equipped)}</textarea></label>
   <h2 class="sec">Dans le sac</h2>
-  <label class="f"><span class="hint" style="margin:0">Une ligne par objet : nom, effets, valeur, ce que tu veux.</span><textarea id="f-items" class="biggie" data-p="items" placeholder="Potion de soins — 2d4+2 PV&#10;Corde de chanvre, 15 m&#10;Rations (5 jours)">${esc(S.items)}</textarea></label>`;
+  <div class="card">${invHTML()}
+    <label class="f" style="margin-top:12px"><span>Ajouter depuis le catalogue (poids officiels du Manuel des joueurs)</span><select id="invPick">${invOptions()}</select></label>
+    <div class="row" style="margin-top:10px"><button class="btn pri" data-act="add-inv-cat">Ajouter</button><button class="btn" data-act="add-inv">Objet absent du catalogue</button></div></div>
+  <label class="f" style="margin-top:14px"><span class="hint" style="margin:0">Notes libres du sac : effets, valeurs, ce que tu veux (non pesées).</span><textarea id="f-items" class="biggie" data-p="items" placeholder="Potion de soins — 2d4+2 PV&#10;Corde de chanvre, 15 m&#10;Rations (5 jours)">${esc(S.items)}</textarea></label>`;
 }
 
 let ftF={q:''};
@@ -1339,7 +1728,8 @@ function vNotes(){
   return `${vDons()}<h2 class="sec">Personnalité</h2>
   <div style="display:grid;gap:12px">${txt('Traits de caractère','notes.traits','',3)}${txt('Idéaux','notes.ideaux','',3)}${txt('Liens','notes.liens','',3)}${txt('Défauts','notes.defauts','',3)}</div>
   <h2 class="sec">Aptitudes</h2>
-  <div style="display:grid;gap:12px">${txt('Aptitudes de classe, de race et dons','notes.aptitudes','',8)}${txt('Maîtrises et langues','notes.maitrises','Armures, armes, outils, langues…',5)}</div>
+  ${profHTML()}
+  <div style="display:grid;gap:12px">${txt('Aptitudes de classe, de race et dons','notes.aptitudes','',8)}${txt('Autres maîtrises et langues (historique, dons…)','notes.maitrises','Outils, langues supplémentaires…',5)}</div>
   <h2 class="sec">Notes de scénario</h2>
   ${txt('Intrigue, PNJ rencontrés, indices, lieux, quêtes en cours','notes.scenario','Session 1 : …',10)}
   <h2 class="sec">Notes libres</h2>
@@ -1377,7 +1767,7 @@ function setPhoto(file){
 }
 
 /* ---------- Sauvegarde par fichier ---------- */
-const APP_VER='5';
+const APP_VER='23';
 function fileName(){const d=new Date();return 'fiches-dnd-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';}
 async function saveFile(name,text){
   try{
@@ -1430,9 +1820,91 @@ function renderBanner(){
 }
 
 /* ---------- Menu ---------- */
+
+/* ---------- Montée de niveau guidée ---------- */
+let wz=null;
+function wzSteps(n){const a=['hp'];if(n.isAsi)a.push('asi');if(n.needSub)a.push('sub');a.push('sum');return a;}
+function openWiz(){
+  const n=nextLevelInfo(S);if(n.max)return;
+  wz={step:0,hp:'',roll:'',asi:'',a1:'',a2:'',feat:'',sub:''};
+  const s=$('#sheet');s.hidden=false;renderWiz();s.scrollTop=0;
+}
+function wzHpGain(n){
+  if(wz.hp==='avg')return Math.max(1,n.avg+n.bonusLvl);
+  if(wz.hp==='roll'&&+wz.roll>=1&&+wz.roll<=n.hd)return Math.max(1,+wz.roll+n.bonusLvl);
+  return null;
+}
+function wzValid(n,st){
+  if(st==='hp')return compute(S).hpmode==='manuel'||wzHpGain(n)!=null;
+  if(st==='asi'){
+    if(wz.asi==='+2')return !!wz.a1&&(+S.abilities[wz.a1]||0)<20;
+    if(wz.asi==='+1+1')return !!wz.a1&&!!wz.a2&&wz.a1!==wz.a2&&(+S.abilities[wz.a1]||0)<20&&(+S.abilities[wz.a2]||0)<20;
+    if(wz.asi==='feat')return wz.feat!==''&&!S.feats.some(x=>x.name===FEATS[+wz.feat].name);
+    return false;
+  }
+  return true;
+}
+function renderWiz(){
+  const n=nextLevelInfo(S),steps=wzSteps(n),st=steps[wz.step],R=compute(S);
+  const abOpt=(v,skip)=>'<option value="">— Choisir —</option>'+AB.map(a=>`<option value="${a}" ${v===a?'selected':''} ${(+S.abilities[a]||0)>=20||a===skip?'disabled':''}>${ABN[a]} (${+S.abilities[a]||0})</option>`).join('');
+  const pb=(id,v,l)=>`<button class="btn" data-act="wz-set" data-k="${id}" data-v="${v}" aria-pressed="${wz[id]===v}">${l}</button>`;
+  let body='';
+  if(st==='hp'){
+    if(R.hpmode==='manuel')body='<p>Tes PV sont réglés à la main : mets à jour la valeur de base dans Combat, Réglages des PV, après la montée.</p>';
+    else{const g=wzHpGain(n);body=`<p>Gagne tes points de vie du niveau ${n.L2} (dé de vie d${n.hd}, Constitution et bonus compris : ${sg(n.bonusLvl)} par niveau).</p>
+      <div class="row">${pb('hp','avg','Moyenne : '+n.avg+' '+sg(n.bonusLvl))}${pb('hp','roll','Mon jet')}</div>
+      ${wz.hp==='roll'?`<div class="row" style="margin-top:10px;align-items:flex-end"><label class="f grow"><span>Résultat du d${n.hd}</span><input id="wz-roll" type="number" inputmode="numeric" min="1" max="${n.hd}" value="${esc(wz.roll)}"></label><button class="btn" data-act="wz-roll">Lancer le d${n.hd}</button></div>`:''}
+      <p class="hint" style="margin-top:10px">${g!=null?'Gain : <b>+'+g+' PV</b> (maximum ensuite recalculé automatiquement).':'Choisis la moyenne ou saisis ton jet.'}</p>`;}
+  }else if(st==='asi'){
+    body=`<p>Niveau ${n.L2} : amélioration de caractéristiques ou don.</p>
+      <div class="row">${pb('asi','+2','+2 à une')}${pb('asi','+1+1','+1 à deux')}${pb('asi','feat','Un don')}</div>
+      ${wz.asi==='+2'?`<label class="f" style="margin-top:10px"><span>Caractéristique (+2, maximum 20)</span><select id="wz-a1">${abOpt(wz.a1)}</select></label>`:''}
+      ${wz.asi==='+1+1'?`<div class="g2" style="margin-top:10px"><label class="f"><span>Première (+1)</span><select id="wz-a1">${abOpt(wz.a1)}</select></label><label class="f"><span>Seconde (+1)</span><select id="wz-a2">${abOpt(wz.a2,wz.a1)}</select></label></div>`:''}
+      ${wz.asi==='feat'?`<label class="f" style="margin-top:10px"><span>Don</span><select id="wz-feat"><option value="">— Choisir un don —</option>${FEATS.map((f,i)=>`<option value="${i}" ${String(wz.feat)===String(i)?'selected':''}>${esc(f.name)}${f.prereq?' ('+esc(f.prereq)+')':''}</option>`).join('')}</select></label><p class="hint">Si le don donne +1 à une caractéristique, modifie-la ensuite dans ta fiche.</p>`:''}`;
+  }else if(st==='sub'){
+    const L=SUBCLASSES[S.classe]||[];
+    body=`<p>Niveau ${n.L2} : choisis ta sous-classe (${esc(S.classe)}).</p><label class="f"><span>Sous-classe</span><select id="wz-sub"><option value="">— Plus tard —</option>${L.map(x=>`<option value="${esc(x)}" ${wz.sub===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+  }else{
+    const g=wzHpGain(n);
+    body=`<p><b>Niveau ${n.L} → ${n.L2}</b></p><ul class="nl">
+      ${g!=null?`<li>PV : +${g}</li>`:''}
+      ${wz.asi==='+2'&&wz.a1?`<li>${ABN[wz.a1]} +2</li>`:''}${wz.asi==='+1+1'&&wz.a1&&wz.a2?`<li>${ABN[wz.a1]} +1, ${ABN[wz.a2]} +1</li>`:''}${wz.asi==='feat'&&wz.feat!==''?`<li>Don : ${esc(FEATS[+wz.feat].name)}</li>`:''}${wz.sub?`<li>Sous-classe : ${esc(wz.sub)}</li>`:''}
+      ${n.items.filter(t=>!/^(PV max|\+1 dé de vie|Amélioration|Choix de ta sous-classe)/.test(t)).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+      <p class="hint">Ensuite : ajoute tes nouveaux sorts dans l’onglet Sorts, et vérifie les aptitudes de ta classe dans ton livre.</p>`;
+  }
+  $('#sheet').innerHTML=`<div class="panel"><div class="row"><h1 class="grow">Niveau ${n.L2}</h1><button class="btn" data-act="wz-cancel">Annuler</button></div>
+    <p class="hint">Étape ${wz.step+1} sur ${steps.length}</p><div class="card">${body}</div>
+    <div class="row" style="margin-top:14px">${wz.step>0?'<button class="btn" data-act="wz-back">Retour</button>':''}${st==='sum'?'<button class="btn pri grow" data-act="wz-done">Terminer la montée de niveau</button>':`<button class="btn pri grow" data-act="wz-next" ${wzValid(n,st)?'':'disabled'}>Suivant</button>`}</div></div>`;
+}
+function wzChange(el){
+  const id=el.id;
+  if(id==='wz-roll')wz.roll=el.value;
+  else if(id==='wz-a1'){wz.a1=el.value;if(wz.a2===wz.a1)wz.a2='';}
+  else if(id==='wz-a2')wz.a2=el.value;
+  else if(id==='wz-feat')wz.feat=el.value;
+  else if(id==='wz-sub')wz.sub=el.value;
+  renderWiz();
+}
+function wzApply(){
+  const n=nextLevelInfo(S),R0=compute(S);
+  if(R0.hpmode==='moyenne'||R0.hpmode==='jets'){
+    if(!S.hp.rolls)S.hp.rolls={};
+    if(wz.hp==='roll'){S.hp.mode='jets';S.hp.auto=true;S.hp.rolls[n.L2]=Math.floor(+wz.roll);}
+    else if(R0.hpmode==='jets')S.hp.rolls[n.L2]=n.avg;
+  }
+  if(wz.asi==='+2')S.abilities[wz.a1]=Math.min(20,(+S.abilities[wz.a1]||0)+2);
+  if(wz.asi==='+1+1'){S.abilities[wz.a1]=Math.min(20,(+S.abilities[wz.a1]||0)+1);S.abilities[wz.a2]=Math.min(20,(+S.abilities[wz.a2]||0)+1);}
+  if(wz.asi==='feat'&&wz.feat!==''){const f=FEATS[+wz.feat];if(!S.feats.some(x=>x.name===f.name))S.feats.push({id:uid(),name:f.name,vo:f.vo,prereq:f.prereq,notes:f.desc});}
+  if(wz.sub)S.sousClasse=wz.sub;
+  S.niveau=n.L2;
+  const R1=compute(S);
+  S.hp.cur=Math.min(R1.hpmax,(S.hp.cur==null?R0.hpmax:+S.hp.cur)+Math.max(0,R1.hpmax-R0.hpmax));
+  wz=null;closeSheet();redo();toast('Niveau '+n.L2+' atteint. Pense à ajouter tes nouveaux sorts.');
+}
 function openSheet(){const s=$('#sheet');s.hidden=false;renderSheet();s.scrollTop=0;const c=s.querySelector('[data-act="close"]');if(c)c.focus();}
-function closeSheet(){$('#sheet').hidden=true;pendingDel=null;}
+function closeSheet(){$('#sheet').hidden=true;pendingDel=null;wz=null;}
 function renderSheet(){
+  if(wz)return renderWiz();
   const rows=DB.order.map(id=>{
     const c=DB.chars[id],on=id===DB.current;
     return `<button class="row-tog char" data-act="switch" data-id="${id}" ${on?'aria-current="true"':''}><span class="grow">${esc(c.name||'Sans nom')} <small>${esc([c.classe,c.niveau?'niv. '+c.niveau:''].filter(Boolean).join(' '))}</small></span>${on?'<small>actif</small>':''}</button>`;
@@ -1491,15 +1963,17 @@ document.addEventListener('change',e=>{
   }
   if(el.id==='photoIn'){if(el.files&&el.files[0])setPhoto(el.files[0]);el.value='';return;}
   if(el.id==='importFile'){if(el.files&&el.files[0])importFile(el.files[0]);el.value='';return;}
+  if(el.id&&el.id.indexOf('wz-')===0&&wz){wzChange(el);return;}
   onInput(e);
   const p=ds.p;
   if(p==='hp.mode'){S.hp.auto=S.hp.mode!=='manuel';redo();return;}
+  if(p==='niveau'){redo();return;}
   if(p==='race'){const r=applyRace();redo();if(r)toast(r.b?'Race appliquée : vitesse et bonus mis à jour.':'Race appliquée : répartis tes bonus (+2 et +1, ou +1 +1 +1) dans les cases Bonus.');}
   else if(p==='historique'){applyBg();redo();}
   else if(p==='classe'){const c=CLASSES[S.classe];if(c)AB.forEach(a=>{S.saveProf[a]=c.saves.includes(a);});S.sousClasse='';S.sousLibre=false;redo();}
   else if(ds.rerender)redo();
 });
-document.addEventListener('input',e=>{if(e.target.id==='spQ'){spF.q=e.target.value;fillPick();showPreview();}if(e.target.id==='ftQ'){ftF.q=e.target.value;fillFeatPick();showFeatPreview();}});
+document.addEventListener('input',e=>{if(e.target.id==='concDmg'){const d=$('#concDD');if(d)d.textContent=concDD(e.target.value);}if(e.target.id==='spQ'){spF.q=e.target.value;fillPick();showPreview();}if(e.target.id==='ftQ'){ftF.q=e.target.value;fillFeatPick();showFeatPreview();}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.tagName==='DETAILS'&&d.id){openDet[d.id]=d.open;return;}if(d&&d.dataset&&d.dataset.sp){if(d.open)openSp.add(d.dataset.sp);else openSp.delete(d.dataset.sp);}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();});
 
@@ -1519,7 +1993,7 @@ document.addEventListener('click',e=>{
     case 'menu-backup':openSheet();break;
     case 'close':closeSheet();break;
     case 'later':snooze=true;renderBanner();break;
-    case 'dmg':{const n=+$('#hpDelta').value||0;if(n>0){applyDamage(S,n);redo();toast('−'+n+' PV');}break;}
+    case 'dmg':{const n=+$('#hpDelta').value||0;if(n>0){applyDamage(S,n);redo();toast('−'+n+' PV'+(S.conc?' · Concentration : jet de Con DD '+concDD(n):''));}break;}
     case 'heal':{const n=Math.floor(+$('#hpDelta').value||0);if(n>0){S.hp.cur=Math.min(R.hpmax,(S.hp.cur==null?0:+S.hp.cur)+n);redo();toast('+'+n+' PV');}break;}
     case 'hd':{
       if((+S.hd.used||0)>=R.L){toast('Plus aucun dé de vie disponible.');break;}
@@ -1534,9 +2008,13 @@ document.addEventListener('click',e=>{
       const l=+t.dataset.lvl,max=R.slotsMax[l-1];let u=Math.min(max,+S.spells.slotUsed[l]||0);
       u=t.dataset.avail==='1'?Math.min(max,u+1):Math.max(0,u-1);
       S.spells.slotUsed[l]=u;redo();break;}
-    case 'add-atk':S.attacks.push({name:'',ab:'for',prof:true,addMod:true,misc:0,dmgMisc:0,dice:'1d8',type:'',range:''});redo();break;
+    case 'add-weapon':{const k=$('#wpPick').value;if(k===''){toast('Choisis une arme dans la liste.');break;}const w=WEAPON_FLAT[+k];S.attacks.push({id:uid(),name:w[0],ab:w[5],prof:true,addMod:true,misc:0,dmgMisc:0,dice:w[1],type:w[2],range:w[3],props:w[4]});redo();toast(w[0]+' ajoutée.');break;}
+    case 'add-atk':{const na={id:uid(),name:'',ab:'for',prof:true,addMod:true,misc:0,dmgMisc:0,dice:'1d8',type:'',range:'',props:''};S.attacks.push(na);openSp.add(na.id);redo();break;}
+    case 'ac-reset':S.ac.mode='auto';S.ac.shield=false;S.ac.misc=0;S.ac.base=12;redo();toast('Ancien réglage effacé.');break;
+    case 'add-inv-cat':{const k=$('#invPick').value;if(k===''){toast('Choisis un objet dans la liste.');break;}const e=INV_CAT[+k];S.inv.push({id:uid(),name:e[1],qty:1,wt:e[2]});redo();toast(e[1]+' ajouté.');break;}
+    case 'add-inv':S.inv.push({id:uid(),name:'',qty:1,wt:0});redo();break;
     case 'add-gear':S.gear.push({id:uid(),name:'',kind:'objet',ac:0,plus:0,hp:0,on:true});redo();break;
-    case 'add-gear-cat':{const k=$('#gearPick').value;if(k===''){toast('Choisis un équipement dans la liste.');break;}const g=GEAR_CAT[+k];S.gear.push({id:uid(),name:g[0],kind:g[1],ac:g[2],plus:0,hp:0,on:true});redo();toast(g[0]+' ajouté et pris en compte dans ta CA.');break;}
+    case 'add-gear-cat':{const k=$('#gearPick').value;if(k===''){toast('Choisis un équipement dans la liste.');break;}const g=GEAR_CAT[+k];S.gear.push({id:uid(),name:g[0],kind:g[1],ac:g[2],wt:g[3],plus:0,hp:0,on:true});redo();toast(g[0]+' ajouté et pris en compte dans ta CA.');break;}
     case 'add-res':S.resources.push({name:'',max:1,used:0,rest:'long'});redo();break;
     case 'add-res-cat':{
       const k=$('#resPick').value;
@@ -1549,13 +2027,21 @@ document.addEventListener('click',e=>{
     case 'res-manual':{delete S.resources[i].auto;redo();break;}
     case 'roll-hp':{if(!S.hp.rolls)S.hp.rolls={};for(let l=2;l<=R.L;l++)if(S.hp.rolls[l]===undefined)S.hp.rolls[l]=1+Math.floor(Math.random()*R.hd);redo();toast('Niveaux vides lancés (d'+R.hd+').');break;}
     case 'clear-hp':{S.hp.rolls={};redo();break;}
-    case 'levelup':{if(R.L<20){S.niveau=R.L+1;redo();toast('Niveau '+(R.L+1)+' ! Pense à noter tes PV et tes nouvelles capacités.');}break;}
+    case 'levelup':{if(R.L<20)openWiz();break;}
+    case 'wz-set':{wz[t.dataset.k]=t.dataset.v;if(t.dataset.k==='asi'){wz.a1='';wz.a2='';wz.feat='';}renderWiz();break;}
+    case 'wz-roll':{const n=nextLevelInfo(S);wz.roll=String(1+Math.floor(Math.random()*n.hd));renderWiz();break;}
+    case 'wz-next':{wz.step++;renderWiz();break;}
+    case 'wz-back':{wz.step=Math.max(0,wz.step-1);renderWiz();break;}
+    case 'wz-cancel':closeSheet();break;
+    case 'wz-done':wzApply();break;
     case 'photo-del':{S.photo='';redo();break;}
     case 'add-spell':{
       const k=$('#spPick').value;
       if(k===''){toast('Choisis un sort dans la liste.');break;}
       const c=SPELLS[+k];
       if(S.spells.list.some(x=>x.name===c.name)){toast(c.name+' est déjà dans ta liste.');break;}
+      if(+c.lvl>maxSpLvl()){toast('Tu n’as pas encore d’emplacement de niveau '+c.lvl+'. Coche « Ne pas limiter » pour l’ajouter quand même.');break;}
+      {const lm=spellLimit(S,c.lvl);if(lm&&lm.full){toast((+c.lvl===0?'Tours de magie':'Sorts connus')+' : '+lm.n+' / '+lm.max+' au niveau '+S.niveau+'. Retire un sort, ou coche « Ne pas limiter ».');break;}}
       const ns={id:uid(),name:c.name,vo:c.vo,lvl:c.lvl,prep:false,school:c.school,cast:c.cast,range:c.range,dur:c.dur,comp:c.comp,dmg:c.dmg,notes:c.desc};
       S.spells.list.push(ns);openDet.spCat=true;redo();toast(c.name+' ajouté.');break;}
     case 'add-custom':{
@@ -1568,8 +2054,31 @@ document.addEventListener('click',e=>{
       if(S.feats.some(x=>x.name===f.name)){toast(f.name+' est d\u00e9j\u00e0 dans ta liste.');break;}
       const nf={id:uid(),name:f.name,vo:f.vo,prereq:f.prereq,notes:f.desc};
       S.feats.push(nf);openSp.add(nf.id);redo();toast(f.name+' ajout\u00e9.');break;}
+    case 'add-inf':{const k=$('#infPick').value;if(k===''){toast('Choisis une infusion.');break;}const f=INF_CAT[+k];S.infusions=S.infusions||[];
+      if(S.infusions.some(x=>x.name===f[0])){toast(f[0]+' est déjà connue.');break;}
+      if(!(S.spells&&S.spells.noLimit)&&S.infusions.length>=infKnown(+S.niveau||1)){toast('Infusions connues : '+S.infusions.length+' / '+infKnown(+S.niveau||1)+'. Retire-en une pour en apprendre une autre.');break;}
+      S.infusions.push({id:uid(),name:f[0],item:'',desc:f[2],on:false});redo();toast(f[0]+' ajoutée.');break;}
+    case 'add-inf-custom':{S.infusions=S.infusions||[];const nf={id:uid(),name:'',item:'',desc:'',on:false};S.infusions.push(nf);openSp.add(nf.id);redo();break;}
+    case 'inf-on':{e.preventDefault();const f=S.infusions[i];f.on=!f.on;t.querySelector('.dot').dataset.state=f.on?1:0;commit();break;}
+    case 'conc-start':{const v=$('#concPick').value;if(!v){toast('Choisis un sort.');break;}
+      if(v==='_autre'){S.conc={name:'Sort à préciser',dur:''};}else{const sp=S.spells.list.find(x=>x.id===v);if(!sp)break;S.conc={name:sp.name,dur:sp.dur};}
+      redo();break;}
+    case 'conc-stop':S.conc=null;redo();toast('Concentration arrêtée.');break;
+    case 'add-comp':{S.companions=S.companions||[];const nc={id:uid(),name:'',type:'',ac:'',hp:'',hpMax:'',speed:'',atk:'',notes:''};S.companions.push(nc);openSp.add(nc.id);redo();break;}
+    case 'add-opt':{const gk=t.dataset.grp,g=optGroups(S).find(x=>x.key===gk);if(!g)break;const k=$('#optPick-'+gk).value;if(k===''){toast('Fais un choix dans la liste.');break;}
+      const c=g.cat[+k];S.opts=S.opts||[];
+      if(S.opts.some(o=>o.grp===gk&&o.name===c[0])){toast(c[0]+' est déjà choisi.');break;}
+      const n=S.opts.filter(o=>o.grp===gk).length;
+      if(!(S.spells&&S.spells.noLimit)&&n>=g.max){toast(g.label+' : '+n+' / '+g.max+'. Retire un choix pour en changer.');break;}
+      S.opts.push({id:uid(),grp:gk,name:c[0],desc:c[2]});openDet['opt-'+gk]=true;redo();toast(c[0]+' ajouté.');break;}
     case 'add-custom-feat':{const nf={id:uid(),name:'',vo:'',prereq:'',notes:''};S.feats.push(nf);openSp.add(nf.id);redo();break;}
-    case 'prep':{e.preventDefault();const sp=S.spells.list[i];sp.prep=!sp.prep;t.querySelector('.dot').dataset.state=sp.prep?1:0;commit();break;}
+    case 'prep-cat':{e.preventDefault();const c=SPELLS[+t.dataset.k];
+      if(!(S.spells&&S.spells.noLimit)){const pm=compute(S).pmax,pn=S.spells.list.filter(x=>x.prep&&+x.lvl>0).length;if(pm!=null&&pn>=pm){toast('Sorts préparés : '+pn+' / '+pm+'. Retire-en un pour en préparer un autre.');break;}}
+      S.spells.list.push({id:uid(),name:c.name,vo:c.vo,lvl:c.lvl,prep:true,school:c.school,cast:c.cast,range:c.range,dur:c.dur,comp:c.comp,dmg:c.dmg,notes:c.desc});redo();break;}
+    case 'prep':{e.preventDefault();const sp=S.spells.list[i];
+      if(sp.prep&&PREP_ALL.indexOf(S.classe)>=0&&+sp.lvl>0){const cat=SPELLS.find(x=>x.name===sp.name);if(cat&&sp.notes===cat.desc){S.spells.list.splice(i,1);redo();break;}}
+      if(!sp.prep&&!(S.spells&&S.spells.noLimit)){const pm=compute(S).pmax,pn=S.spells.list.filter(x=>x.prep&&+x.lvl>0).length;if(pm!=null&&pn>=pm){toast('Sorts préparés : '+pn+' / '+pm+'. Retire-en un pour en préparer un autre.');break;}}
+sp.prep=!sp.prep;t.querySelector('.dot').dataset.state=sp.prep?1:0;commit();break;}
     case 'del':get(t.dataset.list).splice(i,1);redo();break;
     case 'res-minus':{const r=S.resources[i];r.used=Math.min(+r.max||0,(+r.used||0)+1);commit();break;}
     case 'res-plus':{const r=S.resources[i];r.used=Math.max(0,(+r.used||0)-1);commit();break;}
